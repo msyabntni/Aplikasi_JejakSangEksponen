@@ -89,6 +89,13 @@ class UjiPedagogi(unittest.TestCase):
         self.assertEqual((l.mode, l.tingkat, l.jejak.salah_beruntun), ("jawaban-benar", 0, 0))
         self.assertTrue(any("ALASAN" in i for i in l.instruksi))
 
+    def test_pertanyaan_mengapa_bukan_jawaban(self):
+        l = tentukan_langkah("chat", "kenapa 5^0 = 1? bukannya 0?", 0, Jejak())
+        self.assertEqual((l.mode, l.jejak.benar_beruntun), ("tanya-alasan", 0))
+        self.assertTrue(any("BERTANYA" in i for i in l.instruksi))
+        # jawaban yang ditanyakan konfirmasinya tetap diperiksa sebagai jawaban
+        self.assertEqual(tentukan_langkah("chat", "2^-3 = -8 kan?", 0, Jejak()).mode, "jawaban-salah")
+
     def test_petunjuk_naik_bertahap_tidak_melompat(self):
         t = 0
         for harap in (1, 2, 3, 4, 5, 5):

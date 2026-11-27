@@ -47,6 +47,7 @@ INSTRUKSI_TINGKAT = {
 }
 
 _BINGUNG = re.compile(r"\b(bingung|ga(k)? ?(ngerti|paham|tau|tahu)|nggak? ?(ngerti|paham)|tidak (paham|mengerti|tahu)|belum (paham|mengerti|ngerti)|susah|sulit|pusing|gimana|bagaimana caranya)\b", re.I)
+_TANYA_ALASAN = re.compile(r"\b(kenapa|mengapa|kok|knp|apa alasan(nya)?|dari mana|bagaimana bisa|gimana bisa|bukannya)\b", re.I)
 _MINTA_JAWABAN = re.compile(r"(langsung|kasih|beri(kan)?|kasi|minta|apa|sebut(kan)?)\s+(aja\s+)?(jawab(an)?(nya)?|hasil(nya)?)|jawabannya\s+(apa|berapa)|kunci jawaban", re.I)
 
 # pertanyaan cepat dari UI → mode
@@ -133,7 +134,17 @@ def tentukan_langkah(aksi: str, pesan: str, tingkat: int, jejak: Jejak, cepat: s
         for p in pernyataan:
             analisis.append({"pernyataan": p.teks, "benar": p.benar, "nilai_kiri": p.nilai_kiri, "nilai_kanan": p.nilai_kanan, "miskonsepsi": p.miskonsepsi})
         salah = [p for p in pernyataan if not p.benar]
-        if pernyataan and not salah:
+        if pernyataan and not salah and _TANYA_ALASAN.search(pesan):
+            # siswa BERTANYA mengapa suatu fakta benar (mis. "kenapa 5^0 = 1?"), bukan sedang menjawab soal
+            mode = "tanya-alasan"
+            for p in pernyataan:
+                fakta.append(f"Pemeriksaan eksak: {p.teks} memang BENAR (keduanya bernilai {p.nilai_kiri}).")
+            instruksi.append(
+                "Siswa BERTANYA mengapa fakta itu benar (ia tidak sedang menjawab soal) — jangan memujinya seolah menjawab benar. "
+                "Kaciro menjelaskan ALASANNYA dengan satu pola/contoh angka kecil (satu konsep saja), lalu satu pertanyaan cek pemahaman. "
+                "Bila siswa menyebut dugaan keliru (mis. 'bukannya 0?'), luruskan dengan ramah."
+            )
+        elif pernyataan and not salah:
             mode = "jawaban-benar"
             tingkat = 0
             jejak.salah_beruntun, jejak.benar_beruntun = 0, jejak.benar_beruntun + 1
