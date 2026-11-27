@@ -37,6 +37,8 @@ function state() {
 
 /** Diukur di dalam halaman: maskot vs teks/kontrol. */
 function ukur() {
+  // tombol/panel Asisten Belajar adalah lapisan mengambang (bukan isi halaman) → tidak diukur
+  const MENGAMBANG = "[data-asisten-fab], [data-asisten-panel]";
   const isMascot = (el) => /^(Naru|Kaciro)/.test(el.getAttribute("aria-label") || "");
   const mascots = [...document.querySelectorAll('svg[role="img"]')].filter(isMascot).map((svg) => ({ svg, r: svg.getBoundingClientRect(), name: svg.getAttribute("aria-label").split(",")[0] }));
   // maskot yang tembus-klik (pointer-events:none) tetap harus terdeteksi oleh elementFromPoint
@@ -58,13 +60,13 @@ function ukur() {
   const texts = [];
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = tw.nextNode(); n; n = tw.nextNode()) {
-    if (!n.textContent.trim() || n.parentElement.closest("svg") || !visible(n.parentElement)) continue;
+    if (!n.textContent.trim() || n.parentElement.closest("svg") || n.parentElement.closest(MENGAMBANG) || !visible(n.parentElement)) continue;
     const range = document.createRange();
     range.selectNodeContents(n);
     for (const r of range.getClientRects()) if (r.width > 1 && r.height > 1) texts.push({ r, label: n.textContent.trim().slice(0, 40), el: n.parentElement });
   }
   const isMascotSvg = (el) => { const s = el.closest('svg[role="img"]'); return s && isMascot(s); };
-  const controls = [...document.querySelectorAll('button, a[href], input, select, textarea, [role="radio"], [role="switch"], [data-penanda], [data-qid], table')].filter((el) => visible(el) && !isMascotSvg(el) && (!el.closest("svg") || el.hasAttribute("data-penanda"))).map((el) => ({ r: el.getBoundingClientRect(), label: (el.getAttribute("aria-label") || (el.dataset.penanda ? "penanda " + el.dataset.penanda + " " + (el.closest("[aria-label]")?.getAttribute("aria-label") || "") : "") || el.textContent || el.tagName).trim().slice(0, 50), el }));
+  const controls = [...document.querySelectorAll('button, a[href], input, select, textarea, [role="radio"], [role="switch"], [data-penanda], [data-qid], table')].filter((el) => visible(el) && !isMascotSvg(el) && !el.closest(MENGAMBANG) && (!el.closest("svg") || el.hasAttribute("data-penanda"))).map((el) => ({ r: el.getBoundingClientRect(), label: (el.getAttribute("aria-label") || (el.dataset.penanda ? "penanda " + el.dataset.penanda + " " + (el.closest("[aria-label]")?.getAttribute("aria-label") || "") : "") || el.textContent || el.tagName).trim().slice(0, 50), el }));
   const masalah = [];
   for (const m of mascots) {
     if (m.r.width < 2) continue;

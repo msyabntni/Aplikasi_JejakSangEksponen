@@ -9,6 +9,8 @@ next-env.d.ts
 # rahasia & konfigurasi lokal (JANGAN diunggah)
 .env
 .env.local
+env.local
+*.env.local
 .env.*.local
 .env.development
 .env.production

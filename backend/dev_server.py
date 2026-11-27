@@ -2,7 +2,9 @@
 Server backend Python untuk dijalankan di komputer sendiri (tanpa Vercel).
 
 Menjalankan fungsi yang SAMA dengan yang dipakai di Vercel (folder api/):
-  /api/status, /api/nilai, /api/pangkat
+  /api/status, /api/nilai, /api/pangkat, /api/tutor
+
+Variabel dari .env.local (mis. GEMINI_API_KEY) dimuat otomatis; nilainya tidak pernah dicetak.
 
 Pakai:
   python backend/dev_server.py            # port 5328
@@ -20,8 +22,32 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-API_DIR = Path(__file__).resolve().parent.parent / "api"
+ROOT = Path(__file__).resolve().parent.parent
+API_DIR = ROOT / "api"
 sys.path.insert(0, str(API_DIR))
+
+
+def muat_env_lokal(berkas: Path = ROOT / ".env.local") -> list[str]:
+    """Membaca .env.local (format KUNCI=nilai) ke os.environ tanpa menimpa variabel yang sudah ada.
+    Di Vercel tidak dipakai: variabel diambil dari Environment Variables proyek. Mengembalikan NAMA variabel saja."""
+    import os
+
+    dimuat = []
+    if not berkas.is_file():
+        return dimuat
+    for baris in berkas.read_text(encoding="utf-8-sig").splitlines():
+        baris = baris.strip()
+        if not baris or baris.startswith("#") or "=" not in baris:
+            continue
+        nama, nilai = baris.split("=", 1)
+        nama, nilai = nama.strip().removeprefix("export ").strip(), nilai.strip().strip('"').strip("'")
+        if nama and nama not in os.environ:
+            os.environ[nama] = nilai
+            dimuat.append(nama)
+    return dimuat
+
+
+ENV_DIMUAT = muat_env_lokal()
 
 from _lib.http_util import JsonHandler  # noqa: E402
 
@@ -58,6 +84,9 @@ def main():
     server = ThreadingHTTPServer(("127.0.0.1", port), Router)
     print(f"Backend Python Jejak Sang Eksponen berjalan di http://127.0.0.1:{port}")
     print("Endpoint:", ", ".join(sorted(ENDPOINT)))
+    import os
+
+    print("GEMINI_API_KEY:", "terpasang" if (os.environ.get("GEMINI_API_KEY") or "").strip() else "BELUM dipasang (isi di .env.local)")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

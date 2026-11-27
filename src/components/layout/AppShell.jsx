@@ -11,6 +11,7 @@ import { TopControls } from "./TopControls";
 import { Compass, Gem } from "../scenery/Scenery";
 import { AppFooter } from "../ui/DeveloperCredit";
 import { LoadingScreen } from "./LoadingScreen";
+import { AsistenBelajar } from "../tutor/AsistenBelajar";
 
 const NAV = [
   { href: "/camp", label: "Camp", icon: Tent },
@@ -98,7 +99,7 @@ export function AppShell({ children }) {
           </div>
         </header>
 
-        <main className={`flex flex-1 flex-col ${navOn ? "pb-24 md:pb-0" : ""}`}>
+        <main className={`flex flex-1 flex-col ${navOn ? "pb-40 md:pb-24 lg:pb-0" : ""}`}>
           <div className="flex-1">{children}</div>
           <AppFooter />
         </main>
@@ -131,6 +132,9 @@ export function AppShell({ children }) {
           </ul>
         </nav>
       )}
+
+      {/* Asisten Belajar Kaciro & Naru (tombol melayang + panel chat) */}
+      {navOn && <AsistenBelajar />}
     </div>
   );
 }
