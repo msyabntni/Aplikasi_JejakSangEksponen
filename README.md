@@ -19,7 +19,7 @@ Media pembelajaran matematika berbasis web bertema petualangan hutan untuk mater
 
 **[🌐 Buka Aplikasi](https://jejak-sang-eksponen.vercel.app)** · **[📲 Cara Install di HP/Laptop](#10-install-aplikasi-di-hp-tablet-dan-laptop)**
 
-<img src="docs/screenshots/01-landing.png" alt="Halaman pembuka Jejak Sang Eksponen" width="860">
+<img src="docs/screenshots/01-beranda.png" alt="Halaman pembuka Jejak Sang Eksponen" width="860">
 
 </div>
 
@@ -199,32 +199,85 @@ pesan yang ramah dan tombol **Coba lagi**. Detail lengkap ada di [docs/ASISTEN-B
 
 ## 7. Tampilan Aplikasi
 
-Semua gambar berikut adalah tangkapan layar asli dari aplikasi. Nama "Dimas" adalah contoh data siswa.
+Semua gambar berikut adalah tangkapan layar **asli dari aplikasi versi terbaru** yang sedang berjalan, diambil otomatis dengan
+[`scripts/readme-screenshots.mjs`](scripts/readme-screenshots.mjs). Data siswa contoh **“Ayu Lestari”** berasal dari perjalanan
+belajar yang benar-benar dimainkan lewat tampilan aplikasi (pretest → 7 wilayah → Jungle Challenge → posttest → latihan),
+bukan data yang dikarang. Musik latar dan efek suara tidak dapat ditampilkan dalam gambar; pengaturannya terlihat pada panel musik.
 
-| Masuk penjelajah (nama dan kelas, tanpa password) | Pretest sebelum materi |
+### 7.1 Halaman awal dan masuk
+
+| | |
 |:---:|:---:|
-| <img src="docs/screenshots/02-masuk-penjelajah.png" alt="Masuk penjelajah" width="420"> | <img src="docs/screenshots/03-pretest.png" alt="Pretest" width="420"> |
-| **Camp Penjelajah** | **Peta petualangan 7 wilayah** |
-| <img src="docs/screenshots/04-camp.png" alt="Camp Penjelajah" width="420"> | <img src="docs/screenshots/05-peta.png" alt="Peta petualangan" width="420"> |
-| **Materi wilayah** | **Laboratorium** |
-| <img src="docs/screenshots/06-wilayah.png" alt="Materi wilayah" width="420"> | <img src="docs/screenshots/07-laboratorium.png" alt="Laboratorium" width="420"> |
-| **Arena mini-game** | **Asisten Belajar: sambutan Kaciro & Naru** |
-| <img src="docs/screenshots/08-mini-game.png" alt="Mini-game" width="420"> | <img src="docs/screenshots/09-asisten-sambutan.png" alt="Asisten Belajar" width="420"> |
-| **Asisten Belajar: bimbingan Gemini** | **Tampilan ponsel** |
-| <img src="docs/screenshots/10-asisten-gemini.png" alt="Balasan Gemini" width="420"> | <img src="docs/screenshots/11-camp-hp.png" alt="Tampilan ponsel" width="200"> |
+| **Halaman pembuka (desktop)** | **Halaman pembuka (HP)** |
+| <img src="docs/screenshots/01-beranda.png" alt="Halaman pembuka (desktop)" width="420"><br><sub>Hero hutan bersama Naru & Kaciro, tombol Mulai/Lanjutkan, tombol INSTALL APLIKASI, dan bubble Asisten AI di kanan atas.</sub> | <img src="docs/screenshots/02-beranda-hp.png" alt="Halaman pembuka (HP)" width="200"><br><sub>Tata letak responsif; bubble AI berada di area kosong agar tidak menutupi tombol.</sub> |
+| **Masuk penjelajah** | **Tawaran install otomatis** |
+| <img src="docs/screenshots/04-masuk-penjelajah.png" alt="Masuk penjelajah" width="420"><br><sub>Masuk cukup dengan nama dan kelas, tanpa password.</sub> | <img src="docs/screenshots/03-tawaran-install-hp.png" alt="Tawaran install otomatis" width="200"><br><sub>Muncul sesaat setelah website dibuka; INSTALL SEKARANG atau Nanti saja.</sub> |
 
-**Instalasi dan mode aplikasi:**
+### 7.2 Pretest dan peta Jungle Adventure
 
-| Tombol INSTALL APLIKASI (halaman pembuka) | Panduan iPhone/iPad (Add to Home Screen) |
+| | |
 |:---:|:---:|
-| <img src="docs/screenshots/12-install-tombol.png" alt="Tombol install" width="420"> | <img src="docs/screenshots/13-install-iphone.png" alt="Panduan iPhone" width="200"> |
-| **Panduan Android** | **Panduan Windows/Mac** |
-| <img src="docs/screenshots/14-install-android.png" alt="Panduan Android" width="200"> | <img src="docs/screenshots/15-install-windows.png" alt="Panduan Windows" width="420"> |
-| **Splash screen saat dibuka dari ikon** | **Pemberitahuan mode offline** |
-| <img src="docs/screenshots/16-splash-aplikasi.png" alt="Splash screen" width="200"> | <img src="docs/screenshots/17-mode-offline.png" alt="Mode offline" width="420"> |
+| **Pretest** | **Hasil pretest** |
+| <img src="docs/screenshots/05-pretest-soal.png" alt="Pretest" width="420"><br><sub>10 soal sebelum materi terbuka; satu soal per layar dengan navigasi nomor. Asisten AI disembunyikan selama tes.</sub> | <img src="docs/screenshots/06-pretest-hasil.png" alt="Hasil pretest" width="420"><br><sub>Skor, jumlah benar/salah, dan ringkasan kemampuan per indikator.</sub> |
+| **Peta petualangan** | **Camp Penjelajah** |
+| <img src="docs/screenshots/09-peta-petualangan.png" alt="Peta petualangan" width="420"><br><sub>Tujuh wilayah di satu jalur hutan dengan status terkunci, berlangsung, dan selesai.</sub> | <img src="docs/screenshots/07-camp.png" alt="Camp Penjelajah" width="420"><br><sub>Beranda siswa: sapaan maskot, level/XP, papan misi, dan koleksi lencana.</sub> |
 
-Pada gambar "bimbingan Gemini", siswa menulis *"Aku bingung mengerjakan 2³ × 2⁴"*. Kaciro tidak langsung memberi
-jawaban, melainkan bertanya apakah basis kedua bilangan sudah sama.
+### 7.3 Materi dan pos pembelajaran (contoh: Wilayah 02 Multiplication Valley)
+
+| | |
+|:---:|:---:|
+| **Pembuka** | **Konsep dengan simulasi** |
+| <img src="docs/screenshots/10-wilayah-pembuka.png" alt="Pembuka" width="420"><br><sub>Ilustrasi wilayah, tujuan pembelajaran, dan cerita pembuka.</sub> | <img src="docs/screenshots/11-wilayah-konsep-simulasi.png" alt="Konsep dengan simulasi" width="420"><br><sub>Konsep dijelaskan bertahap disertai simulasi interaktif.</sub> |
+| **Rumus** | **Contoh soal dan pembahasan** |
+| <img src="docs/screenshots/12-wilayah-rumus.png" alt="Rumus" width="420"><br><sub>Rumus sifat beserta arti setiap simbol dan tips mengingat.</sub> | <img src="docs/screenshots/13-wilayah-contoh-soal-pembahasan.png" alt="Contoh soal dan pembahasan" width="420"><br><sub>Penyelesaian dibuka langkah demi langkah sampai jawaban akhir.</sub> |
+| **Waspada! (kesalahan umum)** | **Misi wilayah** |
+| <img src="docs/screenshots/14-wilayah-waspada.png" alt="Waspada! (kesalahan umum)" width="420"><br><sub>Membandingkan cara yang salah dan benar, ditambah fakta menarik dari Kaciro.</sub> | <img src="docs/screenshots/15-wilayah-misi-umpan-balik.png" alt="Misi wilayah" width="420"><br><sub>Lima soal misi dengan umpan balik langsung setelah tombol PERIKSA.</sub> |
+| **Rangkuman** | **Laboratorium** |
+| <img src="docs/screenshots/16-wilayah-rangkuman.png" alt="Rangkuman" width="420"><br><sub>Ringkasan inti sifat dan syarat menyelesaikan wilayah.</sub> | <img src="docs/screenshots/17-laboratorium.png" alt="Laboratorium" width="420"><br><sub>Delapan eksperimen; contoh Power Builder menghitung 2³ = 8 beserta langkahnya.</sub> |
+
+### 7.4 Latihan, permainan, dan evaluasi
+
+| | |
+|:---:|:---:|
+| **Latihan soal** | **Arena mini-game** |
+| <img src="docs/screenshots/18-latihan-umpan-balik.png" alt="Latihan soal" width="420"><br><sub>Bank soal tiga tingkat; jawaban keliru langsung dijelaskan oleh Kaciro.</sub> | <img src="docs/screenshots/19-mini-game.png" alt="Arena mini-game" width="420"><br><sub>Enam mini-game dengan mekanik berbeda.</sub> |
+| **Mini-game Power Match** | **Jungle Challenge** |
+| <img src="docs/screenshots/20-game-power-match.png" alt="Mini-game Power Match" width="420"><br><sub>Mencocokkan perkalian berulang dengan bentuk pangkatnya.</sub> | <img src="docs/screenshots/21-jungle-challenge.png" alt="Jungle Challenge" width="420"><br><sub>Tiga level tantangan akhir setelah ketujuh wilayah selesai.</sub> |
+| **Hasil posttest** | **Pembahasan posttest** |
+| <img src="docs/screenshots/22-posttest-hasil.png" alt="Hasil posttest" width="420"><br><sub>Nilai posttest dibandingkan dengan pretest.</sub> | <img src="docs/screenshots/23-posttest-pembahasan.png" alt="Pembahasan posttest" width="420"><br><sub>Setiap soal dapat dibuka untuk melihat pembahasan Kaciro.</sub> |
+
+### 7.5 Hasil belajar, skor, dan badge
+
+| | |
+|:---:|:---:|
+| **Rapor penjelajah** | **Grafik per indikator** |
+| <img src="docs/screenshots/24-hasil-belajar-rapor.png" alt="Rapor penjelajah" width="420"><br><sub>Identitas, level, nilai pretest 60 → posttest 100 (+40), dan tombol cetak/simpan PDF.</sub> | <img src="docs/screenshots/25-hasil-belajar-grafik.png" alt="Grafik per indikator" width="420"><br><sub>Perbandingan persentase benar pretest dan posttest untuk setiap indikator materi.</sub> |
+| **Profil dan statistik** | **Koleksi lencana (badge)** |
+| <img src="docs/screenshots/26-profil-level.png" alt="Profil dan statistik" width="420"><br><sub>XP, level, wilayah selesai, nilai latihan, dan nilai pretest/posttest.</sub> | <img src="docs/screenshots/27-profil-lencana.png" alt="Koleksi lencana (badge)" width="420"><br><sub>Lencana yang diperoleh dan yang masih terkunci.</sub> |
+| **Riwayat aktivitas** | **Maskot Naru dan Kaciro** |
+| <img src="docs/screenshots/28-riwayat-aktivitas.png" alt="Riwayat aktivitas" width="420"><br><sub>Catatan perjalanan belajar yang dapat difilter.</sub> | <img src="docs/screenshots/29-maskot-naru-kaciro.png" alt="Maskot Naru dan Kaciro" width="420"><br><sub>Lembar referensi karakter beserta pose-posenya.</sub> |
+
+### 7.6 Asisten Belajar AI, musik, dan efek suara
+
+| | |
+|:---:|:---:|
+| **Asisten Belajar: sambutan** | **Asisten Belajar: bimbingan Gemini** |
+| <img src="docs/screenshots/31-asisten-sambutan.png" alt="Asisten Belajar: sambutan" width="420"><br><sub>Panel chat dengan Kaciro & Naru, status koneksi Gemini, dan pertanyaan cepat.</sub> | <img src="docs/screenshots/32-asisten-bimbingan-gemini.png" alt="Asisten Belajar: bimbingan Gemini" width="420"><br><sub>Balasan asli Gemini: Kaciro membimbing dengan pertanyaan, tidak langsung memberi jawaban.</sub> |
+| **Bubble AI di HP** | **Asisten Belajar di HP** |
+| <img src="docs/screenshots/33-bubble-asisten-hp.png" alt="Bubble AI di HP" width="200"><br><sub>Bubble “Ada yang mau ditanyakan? Tanya kita yuk! ✨” selalu tampil di samping tombol asisten.</sub> | <img src="docs/screenshots/34-asisten-hp.png" alt="Asisten Belajar di HP" width="200"><br><sub>Pertanyaan “kenapa 2⁰ = 1?” dijawab dengan mengajak siswa mengamati pola.</sub> |
+| **Musik latar dan efek suara** | **Tampilan HP** |
+| <img src="docs/screenshots/30-musik-dan-suara.png" alt="Musik latar dan efek suara" width="420"><br><sub>Panel musik (ON/OFF dan volume); tombol speaker mengatur efek suara benar, salah, lencana, dan klik.</sub> | <img src="docs/screenshots/08-camp-hp.png" alt="Tampilan HP" width="200"><br><sub>Navigasi bawah, tombol asisten, dan bubble AI pada layar ponsel.</sub> |
+
+### 7.7 Instalasi aplikasi (PWA)
+
+| | |
+|:---:|:---:|
+| **Panduan iPhone/iPad** | **Panduan Android** |
+| <img src="docs/screenshots/35-panduan-install-iphone.png" alt="Panduan iPhone/iPad" width="200"><br><sub>Bagikan → Tambah ke Layar Utama → Tambah.</sub> | <img src="docs/screenshots/36-panduan-install-android.png" alt="Panduan Android" width="200"><br><sub>Menu ⋮ → Instal aplikasi.</sub> |
+| **Panduan Windows/Mac** | **Tawaran install di laptop** |
+| <img src="docs/screenshots/37-panduan-install-windows.png" alt="Panduan Windows/Mac" width="420"><br><sub>Ikon Instal di kolom alamat Edge/Chrome, atau Tambahkan ke Dock di Safari.</sub> | <img src="docs/screenshots/40-tawaran-install-laptop.png" alt="Tawaran install di laptop" width="420"><br><sub>Jendela tawaran install yang muncul otomatis di desktop.</sub> |
+| **Splash screen** | **Mode offline** |
+| <img src="docs/screenshots/38-splash-aplikasi.png" alt="Splash screen" width="200"><br><sub>Tampil saat aplikasi dibuka dari ikon di layar utama.</sub> | <img src="docs/screenshots/39-mode-offline.png" alt="Mode offline" width="420"><br><sub>Pemberitahuan saat offline; materi, latihan, dan game tetap bisa dipakai.</sub> |
 
 ## 8. Struktur Folder
 
@@ -348,7 +401,7 @@ browser dibuka ulang. Tombol **INSTALL APLIKASI** juga selalu tersedia di halama
 
 | Jendela tawaran install di HP | Jendela tawaran install di laptop |
 |:---:|:---:|
-| <img src="docs/screenshots/18-tawaran-install-hp.png" alt="Tawaran install di HP" width="200"> | <img src="docs/screenshots/19-tawaran-install-laptop.png" alt="Tawaran install di laptop" width="420"> |
+| <img src="docs/screenshots/03-tawaran-install-hp.png" alt="Tawaran install di HP" width="200"> | <img src="docs/screenshots/40-tawaran-install-laptop.png" alt="Tawaran install di laptop" width="420"> |
 
 | Perangkat | Langkah pemasangan |
 |---|---|
