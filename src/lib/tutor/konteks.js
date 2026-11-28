@@ -17,6 +17,7 @@ const HALAMAN = [
   ["/perkembangan", "Hasil Belajar"],
   ["/profil", "Profil"],
   ["/riwayat", "Riwayat Aktivitas"],
+  ["/mulai", "Halaman Masuk Penjelajah"],
 ];
 
 /**
@@ -36,6 +37,7 @@ export function konteksHalaman(pathname = "") {
       };
     }
   }
+  if (pathname === "/") return { halaman: "pembuka", label: "Halaman Pembuka", wilayah: null, topikSaran: null };
   const h = HALAMAN.find(([p]) => pathname === p || pathname.startsWith(p + "/"));
   return { halaman: h ? h[0].slice(1) : "lainnya", label: h ? h[1] : "Jejak Sang Eksponen", wilayah: null, topikSaran: null };
 }

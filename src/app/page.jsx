@@ -27,6 +27,7 @@ import { AdventureMap } from "@/components/map/AdventureMap";
 import { DeveloperCard, DeveloperFooterLine } from "@/components/ui/DeveloperCredit";
 import { useStore } from "@/lib/store/ProgressProvider";
 import { REGIONS } from "@/data/regions";
+import { AsistenBelajar } from "@/components/tutor/AsistenBelajar";
 
 const FEATURES = [
   { icon: BookOpen, title: "Materi Interaktif bersama Kaciro", text: "Penjelasan bertahap, contoh, dan teka-teki singkat.", color: "#246B45" },
@@ -345,6 +346,7 @@ export default function Page() {
   return (
     <Suspense>
       <Landing />
+      <AsistenBelajar letak="atas-header" />
     </Suspense>
   );
 }

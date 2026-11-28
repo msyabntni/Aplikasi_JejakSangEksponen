@@ -14,6 +14,7 @@ import { levelFor, totals } from "@/lib/gamification";
 import { regionsDone } from "@/lib/unlock";
 import { play } from "@/lib/sound";
 import { validateKelas, validateName } from "@/lib/validation";
+import { AsistenBelajar } from "@/components/tutor/AsistenBelajar";
 
 /**
  * Masuk penjelajah TANPA password: cukup nama + kelas (mode lokal).
@@ -23,6 +24,7 @@ export default function MulaiPage() {
   return (
     <Suspense>
       <Mulai />
+      <AsistenBelajar letak="atas" />
     </Suspense>
   );
 }

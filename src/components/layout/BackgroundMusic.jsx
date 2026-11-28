@@ -91,17 +91,19 @@ export function MusicProvider({ children }) {
     }
   }, [ready, on, tryPlay]);
 
-  // autoplay diblokir: mulai pada interaksi pertama siswa
+  // Browser memblokir suara sebelum ada interaksi. Musik dimulai pada interaksi PERTAMA apa pun
+  // (sentuh, klik, ketik). Di HP izin baru diberikan saat jari diangkat (touchend/pointerup),
+  // jadi semua jenis event didengarkan dan dicoba lagi sampai musik benar-benar berbunyi.
   useEffect(() => {
-    if (!blocked || !on) return;
-    const go = () => void tryPlay();
-    window.addEventListener("pointerdown", go, { once: true });
-    window.addEventListener("keydown", go, { once: true });
-    return () => {
-      window.removeEventListener("pointerdown", go);
-      window.removeEventListener("keydown", go);
+    if (!ready || !on || playing) return;
+    const EVENTS = ["pointerdown", "pointerup", "mousedown", "touchend", "click", "keydown"];
+    const go = () => {
+      const a = audioRef.current;
+      if (a && a.paused) void tryPlay();
     };
-  }, [blocked, on, tryPlay]);
+    EVENTS.forEach((e) => window.addEventListener(e, go, { capture: true, passive: true }));
+    return () => EVENTS.forEach((e) => window.removeEventListener(e, go, { capture: true }));
+  }, [ready, on, playing, tryPlay]);
 
   const setOn = useCallback(
     (v) => {
@@ -128,7 +130,7 @@ export function MusicProvider({ children }) {
     <MusicCtx.Provider value={value}>
       {children}
       {ready && on && blocked && !playing && !dismissed && (
-        <div className="fixed bottom-24 left-3 z-[65] md:bottom-6" data-music-prompt>
+        <div className="ajakan-musik fixed bottom-24 left-3 z-[65] md:bottom-6" data-music-prompt>
           <div className="wood animate-pop flex items-center gap-2 rounded-2xl py-1.5 pl-2 pr-1.5 shadow-xl">
             <button
               onClick={() => void tryPlay()}

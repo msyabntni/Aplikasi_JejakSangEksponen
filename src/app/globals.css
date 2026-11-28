@@ -132,6 +132,12 @@ h1, h2, h3, .font-display {
 .ajakan-goyang {
   animation: ajakan-goyang 3.4s ease-in-out 2.4s infinite;
 }
+/* HP: tombol "Putar musik latar" naik di atas bubble asisten saat ada navigasi bawah */
+@media (max-width: 767px) {
+  html[data-asisten-bawah] .ajakan-musik {
+    bottom: calc(156px + env(safe-area-inset-bottom));
+  }
+}
 
 /* animasi dimatikan oleh pengguna / sistem */
 @media (prefers-reduced-motion: reduce) {

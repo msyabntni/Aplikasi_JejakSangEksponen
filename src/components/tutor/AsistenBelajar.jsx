@@ -207,7 +207,43 @@ function Panggung() {
   );
 }
 
-export function AsistenBelajar() {
+/**
+ * Letak tombol + bubble (kelas Tailwind ditulis utuh agar terbaca saat build):
+ * - "bawah": halaman aplikasi (di atas navigasi bawah HP) — bawaan.
+ * - "atas-header": halaman pembuka — di bawah tombol musik/suara, area dekorasi kosong.
+ * - "atas": halaman masuk — sejajar tombol "Kembali".
+ * Di halaman pembuka & masuk tombol utama berada di bagian bawah layar HP, jadi asisten ditaruh di atas.
+ */
+const LETAK = {
+  bawah: {
+    tombol: "bottom-[calc(84px+env(safe-area-inset-bottom))] right-3 md:bottom-6 md:right-6",
+    bubble: "bottom-[calc(84px+env(safe-area-inset-bottom))] right-[124px] md:bottom-6 md:right-[140px]",
+    lebar: "w-[178px] text-[13px] md:w-[218px]",
+    panel: "md:inset-auto md:bottom-28 md:right-6 md:h-[min(680px,calc(100dvh-180px))]",
+  },
+  "atas-header": {
+    tombol: "top-[92px] right-3 md:top-[84px] md:right-6",
+    bubble: "top-[92px] right-[124px] md:top-[84px] md:right-[140px]",
+    lebar: "w-[140px] text-[13px] md:w-[218px]",
+    panel: "md:inset-auto md:top-[160px] md:right-6 md:h-[min(620px,calc(100dvh-176px))]",
+  },
+  atas: {
+    tombol: "top-3 right-3 md:top-4 md:right-6",
+    bubble: "top-3 right-[124px] md:top-4 md:right-[140px]",
+    lebar: "w-[112px] text-[12px] md:w-[218px]",
+    panel: "md:inset-auto md:top-24 md:right-6 md:h-[min(640px,calc(100dvh-112px))]",
+  },
+};
+
+/** @param {{ letak?: "bawah" | "atas-header" | "atas" }} props */
+export function AsistenBelajar({ letak = "bawah" } = {}) {
+  const L = LETAK[letak] ?? LETAK.bawah;
+  // tombol "Putar musik latar" (kiri bawah HP) digeser naik hanya bila asisten ada di atas navigasi bawah
+  useEffect(() => {
+    if (letak !== "bawah") return;
+    document.documentElement.setAttribute("data-asisten-bawah", "");
+    return () => document.documentElement.removeAttribute("data-asisten-bawah");
+  }, [letak]);
   const pathname = usePathname() ?? "";
   const konteks = konteksHalaman(pathname);
   const tampil = naruBolehTampil(pathname);
@@ -360,7 +396,7 @@ export function AsistenBelajar() {
         aria-expanded={buka}
         aria-controls="panel-asisten"
         data-asisten-fab
-        className="btn-game fixed bottom-[calc(84px+env(safe-area-inset-bottom))] right-3 z-50 flex h-16 items-center justify-center rounded-full border-4 border-bark bg-[radial-gradient(circle_at_35%_30%,#d6efb4,#62A66B)] px-1.5 shadow-[0_5px_0_#3e2718,0_10px_18px_rgba(0,0,0,0.3)] print:hidden md:bottom-6 md:right-6"
+        className={`btn-game fixed ${L.tombol} z-50 flex h-16 items-center justify-center rounded-full border-4 border-bark bg-[radial-gradient(circle_at_35%_30%,#d6efb4,#62A66B)] px-1.5 shadow-[0_5px_0_#3e2718,0_10px_18px_rgba(0,0,0,0.3)] print:hidden`}
       >
         {buka ? (
           <span className="grid h-12 w-12 place-items-center">
@@ -380,16 +416,16 @@ export function AsistenBelajar() {
       {(
         <div
           data-asisten-ajakan
-          className="pointer-events-none fixed bottom-[calc(84px+env(safe-area-inset-bottom))] right-[124px] z-50 flex h-16 items-center print:hidden md:bottom-6 md:right-[140px]"
+          className={`pointer-events-none fixed ${L.bubble} z-50 flex h-16 items-center print:hidden`}
         >
           <div className="ajakan-asisten pointer-events-auto">
-            <div className="ajakan-goyang relative w-[178px] rounded-2xl border-[3px] border-bark bg-parchment px-3 py-2 shadow-[0_4px_0_#3e2718,0_8px_16px_rgba(0,0,0,0.28)] md:w-[218px]">
+            <div className={`ajakan-goyang relative ${L.lebar} rounded-2xl border-[3px] border-bark bg-parchment px-3 py-2 shadow-[0_4px_0_#3e2718,0_8px_16px_rgba(0,0,0,0.28)] `}>
               <Sprout size={18} aria-hidden className="absolute -left-2.5 -top-3 rotate-[-20deg] fill-lime/40 text-leaf" />
               <button
                 type="button"
                 onClick={() => setBuka(true)}
                 aria-label="Buka Asisten Belajar: Ada yang mau ditanyakan? Tanya kita yuk!"
-                className="block text-left font-display text-[13px] font-extrabold leading-snug text-jungle md:text-sm"
+                className="block text-left font-display text-[1em] font-extrabold leading-snug text-jungle md:text-sm"
               >
                 Ada yang mau ditanyakan? Tanya kita yuk! ✨
               </button>
@@ -413,7 +449,7 @@ export function AsistenBelajar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[55] flex flex-col overflow-hidden bg-parchment print:hidden md:inset-auto md:bottom-28 md:right-6 md:h-[min(680px,calc(100dvh-180px))] md:w-[440px] md:rounded-3xl md:border-4 md:border-bark md:shadow-[0_8px_0_#3e2718,0_20px_40px_rgba(0,0,0,0.35)]"
+            className={`fixed inset-0 z-[55] flex flex-col overflow-hidden bg-parchment print:hidden ${L.panel} md:w-[440px] md:rounded-3xl md:border-4 md:border-bark md:shadow-[0_8px_0_#3e2718,0_20px_40px_rgba(0,0,0,0.35)]`}
           >
             {/* header */}
             <header className="motif-daun flex items-center gap-3 border-b-4 border-bark bg-jungle px-3 py-2.5 text-cream">
