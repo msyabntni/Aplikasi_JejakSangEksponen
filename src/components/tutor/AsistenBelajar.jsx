@@ -19,6 +19,7 @@ import { konteksHalaman, naruBolehTampil } from "@/lib/tutor/konteks";
 import { getTopik, TOPIK } from "@/lib/tutor/topik";
 
 const KUNCI = "jse-asisten-v2";
+const KUNCI_AJAKAN = "jse-asisten-ajakan-ditutup";
 const MAKS_DISIMPAN = 60;
 const IKON_CEPAT = { "belum-paham": Sprout, sifat: ListChecks, "bingung-soal": HelpCircle, "materi-ini": BookOpenCheck, latihan: PencilLine };
 
@@ -213,6 +214,21 @@ export function AsistenBelajar() {
   const tampil = naruBolehTampil(pathname);
 
   const [buka, setBuka] = useState(false);
+  // bubble ajakan di samping tombol: tampil sampai siswa membuka chat atau menutupnya (per sesi browser)
+  const [ajakan, setAjakan] = useState(false);
+  useEffect(() => {
+    try {
+      setAjakan(sessionStorage.getItem(KUNCI_AJAKAN) !== "1");
+    } catch {
+      setAjakan(true);
+    }
+  }, []);
+  const tutupAjakan = useCallback(() => {
+    setAjakan(false);
+    try {
+      sessionStorage.setItem(KUNCI_AJAKAN, "1");
+    } catch {}
+  }, []);
   const [sesi, setSesi] = useState(SESI_BARU);
   const [server, setServer] = useState({ dicek: false, siap: false, terjangkau: true });
   const [siap, setSiap] = useState(false);
@@ -355,7 +371,10 @@ export function AsistenBelajar() {
       <button
         ref={tombolRef}
         type="button"
-        onClick={() => setBuka((v) => !v)}
+        onClick={() => {
+          if (!buka) tutupAjakan();
+          setBuka((v) => !v);
+        }}
         aria-label={buka ? "Tutup Asisten Belajar" : "Buka Asisten Belajar Kaciro dan Naru"}
         aria-expanded={buka}
         aria-controls="panel-asisten"
@@ -374,12 +393,42 @@ export function AsistenBelajar() {
             </span>
           </span>
         )}
-        {!buka && (
-          <span className="pointer-events-none absolute -top-3 right-2 hidden whitespace-nowrap rounded-full border-2 border-bark bg-parchment px-2.5 py-0.5 font-display text-xs font-extrabold text-jungle shadow md:block">
-            Tanya Kaciro &amp; Naru
-          </span>
-        )}
       </button>
+
+      {/* ───── bubble ajakan di samping tombol (HP & desktop) ───── */}
+      {!buka && ajakan && (
+        <div
+          data-asisten-ajakan
+          className="pointer-events-none fixed bottom-[calc(84px+env(safe-area-inset-bottom))] right-[124px] z-50 flex h-16 items-center print:hidden md:bottom-6 md:right-[140px]"
+        >
+          <div className="ajakan-asisten pointer-events-auto">
+            <div className="ajakan-goyang relative w-[178px] rounded-2xl border-[3px] border-bark bg-parchment py-2 pl-3 pr-7 shadow-[0_4px_0_#3e2718,0_8px_16px_rgba(0,0,0,0.28)] md:w-[218px]">
+              <Sprout size={18} aria-hidden className="absolute -left-2.5 -top-3 rotate-[-20deg] fill-lime/40 text-leaf" />
+              <button
+                type="button"
+                onClick={() => {
+                  tutupAjakan();
+                  setBuka(true);
+                }}
+                className="block text-left font-display text-[13px] font-extrabold leading-snug text-jungle md:text-sm"
+              >
+                Ada yang mau ditanyakan? Tanya kita yuk! ✨
+              </button>
+              <button
+                type="button"
+                onClick={tutupAjakan}
+                aria-label="Tutup ajakan Asisten Belajar"
+                className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full text-bark/70 hover:bg-bark/10 hover:text-bark"
+              >
+                <X size={14} aria-hidden />
+              </button>
+              {/* ekor gelembung mengarah ke tombol */}
+              <span aria-hidden className="absolute -right-[13px] top-1/2 h-0 w-0 -translate-y-1/2 border-y-[9px] border-l-[12px] border-y-transparent border-l-bark" />
+              <span aria-hidden className="absolute -right-[8px] top-1/2 h-0 w-0 -translate-y-1/2 border-y-[6px] border-l-[8px] border-y-transparent border-l-parchment" />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ───── panel chat ───── */}
       <AnimatePresence>

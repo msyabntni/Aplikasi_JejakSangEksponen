@@ -38,7 +38,7 @@ function state() {
 /** Diukur di dalam halaman: maskot vs teks/kontrol. */
 function ukur() {
   // tombol/panel Asisten Belajar adalah lapisan mengambang (bukan isi halaman) → tidak diukur
-  const MENGAMBANG = "[data-asisten-fab], [data-asisten-panel]";
+  const MENGAMBANG = "[data-asisten-fab], [data-asisten-panel], [data-asisten-ajakan]";
   const isMascot = (el) => /^(Naru|Kaciro)/.test(el.getAttribute("aria-label") || "");
   const mascots = [...document.querySelectorAll('svg[role="img"]')].filter(isMascot).map((svg) => ({ svg, r: svg.getBoundingClientRect(), name: svg.getAttribute("aria-label").split(",")[0] }));
   // maskot yang tembus-klik (pointer-events:none) tetap harus terdeteksi oleh elementFromPoint
