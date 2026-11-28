@@ -49,7 +49,7 @@ def proses(data, ip: str = "lokal") -> tuple[int, dict]:
     if not BATAS_LAJU.izinkan(ip):
         return 429, {"error": "Kamu mengirim pesan terlalu cepat. Istirahat sebentar, lalu coba lagi, ya.", "kode": "terlalu-cepat", "bisa_diulang": True}
 
-    langkah = tentukan_langkah(p.aksi, p.pesan, p.tingkat, p.jejak, p.cepat)
+    langkah = tentukan_langkah(p.aksi, p.pesan, p.tingkat, p.jejak, p.cepat, p.riwayat)
     topik = p.topik or (p.konteks["topikSaran"] if p.cepat == "materi-ini" or not p.riwayat else None)
     sistem = prompt.susun(konteks=p.konteks, topik=topik, langkah=langkah)
     contents = sesi.susun_contents(p.riwayat, sesi.pesan_siswa(p))

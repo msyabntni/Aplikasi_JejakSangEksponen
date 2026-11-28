@@ -1,177 +1,385 @@
-# JEJAK SANG EKSPONEN
+<div align="center">
+
+# 🧭 JEJAK SANG EKSPONEN
 
 **Ikuti Jejaknya, Taklukkan Kekuatan Pangkat!**
 
-JEJAK SANG EKSPONEN adalah media pembelajaran matematika berbasis web untuk siswa SMP kelas VIII dengan materi **sifat-sifat bilangan berpangkat**. Siswa belajar seperti sedang bermain petualangan di hutan tropis ajaib bersama dua maskot:
+Media pembelajaran matematika berbasis web bertema petualangan hutan untuk materi
+**Sifat-Sifat Bilangan Berpangkat** (SMP kelas VIII), dilengkapi **Asisten Belajar berbasis Google Gemini**.
 
-- **Naru**, monyet penjelajah cokelat dengan aksen pink. Ia memandu perjalanan dan sering muncul bergelantungan.
-- **Kaciro**, kancil cerdas berkacamata dengan rompi penjelajah hijau. Ia menjelaskan materi, rumus, dan pembahasan.
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-JSX-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Google Gemini](https://img.shields.io/badge/Google_Gemini-API-8E75B2?logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+[![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com/)
+[![Supabase](https://img.shields.io/badge/Supabase-opsional-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com/)
 
-## Fitur utama
+**[🌐 Buka Aplikasi](https://jejak-sang-eksponen.vercel.app)**
+
+<img src="docs/screenshots/01-landing.png" alt="Halaman pembuka Jejak Sang Eksponen" width="860">
+
+</div>
+
+---
+
+## Daftar Isi
+
+1. [Tentang Aplikasi](#1-tentang-aplikasi)
+2. [Tujuan Pengembangan](#2-tujuan-pengembangan)
+3. [Fitur Utama](#3-fitur-utama)
+4. [Landasan Teori Pembelajaran](#4-landasan-teori-pembelajaran)
+5. [Integrasi Artificial Intelligence](#5-integrasi-artificial-intelligence)
+6. [Teknologi yang Digunakan](#6-teknologi-yang-digunakan)
+7. [Tampilan Aplikasi](#7-tampilan-aplikasi)
+8. [Struktur Folder](#8-struktur-folder)
+9. [Instalasi dan Cara Menjalankan](#9-instalasi-dan-cara-menjalankan)
+10. [Konfigurasi Keamanan API Key](#10-konfigurasi-keamanan-api-key)
+11. [Pengujian](#11-pengujian)
+12. [Pengembangan Proyek](#12-pengembangan-proyek)
+13. [Penutup](#13-penutup)
+
+---
+
+## 1. Tentang Aplikasi
+
+**Jejak Sang Eksponen** adalah aplikasi pembelajaran matematika berbasis web untuk siswa **SMP kelas VIII**, khusus
+materi **Sifat-Sifat Bilangan Berpangkat**. Aplikasi ini memakai konsep **petualangan hutan (*Jungle Adventure*)**:
+siswa menjelajahi tujuh wilayah, dan setiap wilayah membahas satu sifat bilangan berpangkat. Perjalanan diawali
+pretest dan diakhiri posttest, sehingga perkembangan belajar siswa dapat dibandingkan.
+
+Siswa ditemani dua maskot:
+
+| Maskot | Peran |
+|---|---|
+| **Naru**, monyet penjelajah berselendang merah muda | Memandu perjalanan dan menyemangati siswa |
+| **Kaciro**, kancil cerdas berkacamata dan berompi hijau | Menjelaskan konsep, rumus, dan pembahasan secara bertahap |
+
+## 2. Tujuan Pengembangan
+
+1. **Meningkatkan *Mathematical Literacy*** siswa, yaitu kemampuan memahami masalah, memodelkannya dengan bilangan
+   berpangkat, menghitung, lalu menafsirkan hasilnya sesuai konteks.
+2. **Membantu siswa memahami konsep** bilangan berpangkat dan sifat-sifatnya, bukan sekadar menghafal rumus.
+3. **Membimbing proses berpikir matematis** melalui pertanyaan pemantik, petunjuk bertahap, dan permintaan bukti logis.
+4. **Mengelola beban kognitif** dengan membagi materi menjadi langkah-langkah kecil dan tampilan yang tidak berlebihan.
+5. **Menghadirkan pengalaman belajar yang interaktif dan menyenangkan** melalui cerita petualangan, permainan, dan maskot.
+
+## 3. Fitur Utama
+
+Semua fitur berikut sudah diimplementasikan dan berjalan di versi online.
 
 | Fitur | Keterangan |
 |---|---|
-| Landing page | Hero hutan beranimasi, perkenalan maskot, tentang, fitur unggulan, pratinjau peta, daftar materi, cara bermain |
-| Masuk penjelajah | Nama + kelas wajib, tanpa password. Siswa yang sama melanjutkan progresnya; siswa lain di perangkat yang sama punya progres terpisah |
-| Pretest wajib | 10 soal (8 pilihan ganda, 2 isian) sebelum materi apa pun terbuka. Tanpa XP. Hasil disimpan terpisah |
-| Camp Penjelajah | Beranda: sapaan, level/XP, progres, misi berikutnya, rekomendasi dari hasil pretest, aktivitas terakhir, lencana, pintasan |
-| Peta Petualangan | Peta SVG interaktif berisi 7 wilayah di satu jalur hutan, dengan status terkunci, baru, berlangsung, dan selesai |
-| 7 wilayah materi | Setiap wilayah punya 7 bagian: Pembuka, Konsep (dengan simulasi), Rumus, Contoh, Waspada!, Misi, Rangkuman |
-| Laboratorium | 8 eksperimen: Power Builder, Multiplier, Divider, Power of Power, Zero & Negative, Anatomi, Slider, Animasi (mulai/jeda/ulangi) |
-| Latihan | Bank berisi 118 soal (total 173 soal termasuk pretest, posttest, dan misi) dalam 3 tingkat dan 7 jenis soal, diacak per sesi. Jumlah soal bisa 5, 10, atau 15 |
-| 6 mini-game | Power Match, Jungle Bridge, Exponent Puzzle, Mystery Chest, Wrong or Right?, Rescue Naru |
-| Jungle Challenge | 3 level berurutan, timer opsional, bantuan Kaciro, pembahasan setelah dikirim |
-| Posttest | Posttest paralel dengan pretest, lengkap dengan pembahasan |
-| Hasil Belajar (rapor) | Identitas, nilai pretest/posttest dan selisihnya, grafik/tabel per indikator, nilai misi tiap wilayah, latihan, Jungle Challenge, mini-game, lencana, serta tombol cetak/simpan PDF |
-| Musik latar | MP3 milik pengguna diputar dari URL eksternal (`src/components/layout/BackgroundMusic.jsx`). Otomatis diputar saat website dibuka; jika autoplay diblokir browser, muncul tombol **Putar musik latar** (musik juga mulai pada sentuhan pertama). Volume awal 18%. Tombol musik di header berisi ON/OFF dan pengatur volume (tersimpan). Musik tidak terputus saat pindah halaman |
-| Efek suara | File MP3 milik pengguna (`src/lib/sound.js`): **jawaban benar**, **jawaban salah**, **lencana**, dan **klik setiap tombol**. Volume 70% (lebih keras dari musik latar 18%). Hanya satu efek berbunyi pada satu waktu: benar/salah/lencana menghentikan efek sebelumnya, klik tidak memotong suara benar/salah/lencana. Bagian file yang diputar: klik = klik pertama (1,02–1,20 s), lencana = frasa pembuka (0,55–9,74 s). Tombol speaker di header mematikan efek suara tanpa memengaruhi musik |
-| Asisten Belajar Kaciro & Naru | Chatbot pembimbing berbasis **Gemini API** (tombol melayang di pojok kanan bawah). Kaciro menjelaskan konsep bertahap, Naru menyemangati. Jawaban siswa diperiksa eksak oleh backend Python, miskonsepsi dideteksi, petunjuk naik bertahap (5 tingkat), tahu wilayah yang sedang dibuka. Butuh `GEMINI_API_KEY` — lihat [docs/ASISTEN-BELAJAR-GEMINI.md](docs/ASISTEN-BELAJAR-GEMINI.md) |
-| Gamifikasi | XP idempoten, 7 level, permata, 9 lencana, notifikasi hadiah dan naik level |
-| Profil & riwayat | Ubah nama panggilan, kelas, dan avatar; riwayat aktivitas yang bisa difilter |
-| Mode tamu | Berjalan penuh tanpa login. Data tersimpan di localStorage dengan versi dan migrasi |
-| Mode akun (opsional) | Supabase Auth, PostgreSQL, RLS, serta penilaian dan XP di server |
+| **Masuk penjelajah** | Masuk cukup dengan **nama dan kelas, tanpa password**. Nama dan kelas yang sama melanjutkan progres sebelumnya, dan satu perangkat dapat dipakai bergantian oleh beberapa siswa. |
+| **Pretest wajib** | 10 soal (pilihan ganda dan isian) yang harus dikerjakan sebelum materi terbuka. Hasilnya disimpan terpisah, lengkap dengan ringkasan per indikator. |
+| **Camp Penjelajah** | Beranda berisi sapaan, level/XP, misi berikutnya, rekomendasi dari hasil pretest, dan lencana. |
+| **Peta petualangan** | Peta interaktif berisi 7 wilayah yang terbuka secara berurutan. |
+| **7 wilayah materi** | Setiap wilayah terdiri atas 7 bagian: Pembuka, Konsep (dengan simulasi), Rumus, Contoh, Waspada! (kesalahan umum), Misi, dan Rangkuman. |
+| **Laboratorium** | 8 eksperimen interaktif, misalnya Power Builder, Exponent Multiplier, Zero & Negative, dan Animasi Perkalian, dengan perhitungan pangkat eksak. |
+| **Latihan soal** | Bank soal dengan 3 tingkat kesulitan dan 7 jenis soal yang diacak setiap sesi. Jumlah soal dapat dipilih (5, 10, atau 15), dan setiap jawaban mendapat umpan balik. |
+| **6 mini-game** | Power Match, Jungle Bridge, Exponent Puzzle, Mystery Chest, Wrong or Right?, dan Rescue Naru, masing-masing dengan mekanik yang berbeda. |
+| **Jungle Challenge** | 3 level berurutan setelah ketujuh wilayah selesai, dilengkapi bantuan Kaciro dan pembahasan. |
+| **Posttest dan rapor** | Posttest yang paralel dengan pretest. Rapor menampilkan perbandingan nilai, grafik per indikator, dan tombol cetak/simpan PDF. |
+| **Asisten Belajar Kaciro & Naru** | Chatbot berbasis **Google Gemini** yang membimbing siswa memahami soal secara bertahap (lihat [Bagian 5](#5-integrasi-artificial-intelligence)). |
+| **Petunjuk dan umpan balik bertahap** | Umpan balik per soal dan petunjuk 5 tingkat di Asisten Belajar, dari pertanyaan pemantik sampai penjelasan lengkap. |
+| **Gamifikasi** | XP yang tidak bertambah ganda saat halaman dimuat ulang, 7 level, permata, dan 9 lencana. |
+| **Audio dan animasi** | Musik latar dan efek suara (benar, salah, lencana, klik, selesai) yang bisa dimatikan, serta animasi yang dapat dikurangi. |
+| **Profil dan riwayat** | Ubah nama, kelas, dan avatar, serta lihat riwayat aktivitas belajar. |
+| **Mode akun (opsional)** | Masuk dengan Supabase Auth dan PostgreSQL. Fitur ini nonaktif selama Supabase belum dikonfigurasi, sehingga aplikasi berjalan dalam mode tamu. |
 
-## Teknologi
+**Tujuh wilayah petualangan:**
 
-| Bagian | Bahasa & teknologi |
-|---|---|
-| **Frontend** | **JavaScript** (`.js` / `.jsx`): Next.js 16 (App Router), React 19, Tailwind CSS 4, Framer Motion, Lucide React, Recharts, SVG |
-| **Backend** | **Python** (`api/*.py`, hanya pustaka standar): penilaian jawaban (`/api/nilai`), perhitungan pangkat Laboratorium (`/api/pangkat`), status (`/api/status`). Di Vercel berjalan sebagai fungsi serverless Python; di komputer sendiri lewat `backend/dev_server.py` |
-| Penyimpanan | localStorage (mode lokal); Supabase Auth + PostgreSQL + RLS (mode akun, opsional) |
-| Pengujian | Vitest (JS), unittest (Python), Playwright (browser), PGlite (SQL) |
-
-**Alur penilaian:** jawaban siswa dikirim ke backend Python `/api/nilai`. Hasilnya ditandai *"Dinilai oleh server Python"*. Jika server Python tidak terjangkau (offline atau belum dijalankan), aplikasi tetap berjalan dengan penilaian cadangan di browser yang logikanya identik. Kesamaannya dibuktikan uji kesetaraan di `tests/test_backend.py`: 1.769 variasi jawaban, 228 perhitungan pangkat, dan 225 validasi input harus memberi hasil yang persis sama.
-
-## Menjalankan secara lokal
-
-**Cara tercepat (Windows, tanpa instal Node.js ke sistem):** klik dua kali **`jalankan.cmd`**. File ini memakai Node.js portable di `%LOCALAPPDATA%
-ode-portable
-ode-v26.13.1-win-x64`, menginstal dependency dan build jika belum ada, lalu membuka <http://localhost:3000>. Untuk mode pengembangan, pakai `jalankan-dev.cmd`.
-
-Prasyarat cara manual: **Node.js 20 atau lebih baru** (diuji dengan Node 26.13.1) dan **Python 3.9 atau lebih baru** (diuji dengan Python 3.14) untuk backend. Backend tidak memerlukan `pip install`.
-
-```bash
-python backend/dev_server.py   # terminal 1: backend Python → http://127.0.0.1:5328/api/status
-npm run dev                    # terminal 2: frontend → http://localhost:3000 (/api/* diteruskan ke Python)
-```
-
-```bash
-npm install          # instal dependency
-npm run dev          # mode pengembangan → http://localhost:3000
-```
-
-Mode produksi:
-
-```bash
-npm run build
-npm start            # http://localhost:3000
-```
-
-Tanpa konfigurasi apa pun, aplikasi berjalan dalam **mode tamu**. Tombol akun tampil nonaktif dengan keterangan "Mode akun belum dikonfigurasi".
-
-## Mode tamu vs mode akun
-
-| | Mode tamu | Mode akun (Supabase) |
+| Kode | Wilayah | Materi |
 |---|---|---|
-| Masuk | **Nama + kelas, tanpa password.** Nama + kelas yang sama melanjutkan progres; satu perangkat bisa dipakai bergantian (daftar penjelajah + tombol Keluar/Ganti Penjelajah) | Email + password (registrasi, login, lupa password) |
-| Penyimpanan | `localStorage` kunci `jejak-sang-eksponen` (versi 2, ada migrasi dari v1, data rusak dipulihkan). Yang disimpan: identitas (nama, kelas, avatar), jawaban & nilai pretest/posttest/misi/latihan/challenge, hasil mini-game, progres wilayah, XP, lencana, dan riwayat | Tabel PostgreSQL per pengguna, dengan cache lokal |
-| Penilaian & XP | Dihitung di browser. XP tetap idempoten karena setiap aktivitas punya penanda unik | Dihitung fungsi SQL `SECURITY DEFINER`. Frontend tidak pernah mengirim angka XP |
-| Kunci jawaban | Ikut dalam kode aplikasi, karena penilaian harus bisa berjalan offline | Disimpan di `quiz_answer_keys` yang tidak bisa dibaca klien |
-| Perjalanan baru | Bisa, riwayat lama tetap tersimpan | Satu perjalanan per akun |
-| Pindah perangkat | Tidak | Ya. Progres tamu bisa dipindahkan ke akun **satu kali** |
+| 01 | Forest Camp | Mengenal Bilangan Berpangkat |
+| 02 | Multiplication Valley | Perkalian Bilangan Berpangkat dengan Basis Sama |
+| 03 | Division River | Pembagian Bilangan Berpangkat dengan Basis Sama |
+| 04 | Power Cave | Pangkat dari Bilangan Berpangkat |
+| 05 | Zero Tree | Pangkat Nol |
+| 06 | Negative Mountain | Pangkat Negatif |
+| 07 | Treasure Temple | Tantangan Gabungan Sifat Bilangan Berpangkat |
 
-## Mengaktifkan mode akun (Supabase)
+## 4. Landasan Teori Pembelajaran
 
-Panduan lengkap ada di [docs/SUPABASE.md](docs/SUPABASE.md). Ringkasnya:
+### A. *Mathematical Literacy*
 
-1. Buat proyek di <https://supabase.com>.
-2. Buka **SQL Editor**, lalu jalankan [supabase/schema.sql](supabase/schema.sql) dan setelah itu [supabase/seed.sql](supabase/seed.sql).
-3. Salin `.env.example` menjadi `.env.local`, lalu isi `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-4. Di Authentication → URL Configuration, tambahkan `http://localhost:3000/**` (dan domain produksi) ke Redirect URLs.
-5. Jalankan ulang `npm run dev`.
+*Mathematical literacy* adalah kemampuan memahami masalah, merumuskannya secara matematis, memakai konsep untuk
+menyelesaikannya, lalu menafsirkan hasilnya kembali ke konteks. Penerapannya dalam aplikasi:
 
-> Jangan pernah menaruh **service role key** di frontend atau di variabel `NEXT_PUBLIC_*`.
+- **Masalah kontekstual di setiap wilayah.** Misalnya "Bakteri yang Membelah Diri" (Wilayah 01), "Luas Taman Persegi"
+  (Wilayah 04), dan "Satu Milimeter" (Wilayah 06). Treasure Temple menggabungkan semua sifat dalam tantangan terpadu.
+- **Soal cerita di Asisten Belajar dibimbing tahap demi tahap.** Urutannya: yang diketahui → yang ditanyakan →
+  model matematika → strategi/sifat → perhitungan → menafsirkan hasil sesuai konteks → memeriksa kewajaran. Setiap
+  giliran hanya membahas satu tahap. Setelah perhitungan benar, siswa diminta menulis kesimpulan beserta satuannya.
+- **Representasi beragam.** Konsep ditampilkan sebagai perkalian berulang, simulasi visual, dan notasi pangkat.
 
-## Struktur folder
+### B. *Cognitive Load Theory*
 
-```
-api/                         BACKEND PYTHON (fungsi serverless Vercel)
-  nilai.py                   POST /api/nilai: menilai jawaban (pretest, posttest, misi, latihan, challenge)
-  pangkat.py                 GET/POST /api/pangkat: perhitungan pangkat eksak untuk Laboratorium
-  status.py                  GET /api/status: cek kesehatan backend
-  _lib/penilaian.py          logika penilaian (normalisasi isian, pecahan setara, 6 jenis soal)
-  _lib/pangkat.py            perhitungan pangkat eksak (fractions), validasi input, langkah penyelesaian
-  _lib/data_soal.py          kunci 173 soal (dibuat otomatis: npm run py:data)
-backend/dev_server.py        server lokal yang menjalankan fungsi api/ yang sama (port 5328)
-tests/test_backend.py        uji Python + uji kesetaraan JavaScript ↔ Python
-src/                         FRONTEND JAVASCRIPT
-  app/
-    page.jsx                 Landing page
-    mulai/                   Identitas penjelajah
-    karakter/                Lembar referensi karakter Naru & Kaciro
-    auth/                    login, daftar, lupa-password, reset-password
-    (jelajah)/               Halaman yang butuh identitas (dilindungi AppShell)
-      pretest/  pretest/hasil/  camp/  peta/  wilayah/[id]/  lab/  latihan/
-      game/  game/[slug]/  challenge/  posttest/  posttest/hasil/
-      perkembangan/  profil/  riwayat/
-  components/
-    characters/              Naru.jsx, Kaciro.jsx (SVG multi-pose)
-    scenery/                 Latar hutan berlapis, sulur, monstera, kupu-kupu, peti, permata
-    map/                     AdventureMap (peta interaktif)
-    region/                  RegionScene, ConceptVisual, RegionMission
-    quiz/                    QuestionView (6 jenis soal), ExamRunner, PracticeRunner, ReviewList
-    lab/                     8 eksperimen
-    games/                   GameShell + 6 mini-game
-    layout/                  AppShell (penjaga akses + navigasi), toast hadiah, loading
-    ui/                      Tombol, panel, modal, MathText (notasi pangkat), lencana, avatar
-    auth/                    Kerangka & field formulir akun
-  data/                      Materi wilayah, pretest/posttest, bank soal, game, challenge
-  lib/
-    math/exponent.js         Perhitungan pangkat exact (BigInt + pecahan), validasi Lab
-    grading.js               Normalisasi & penilaian jawaban
-    gamification.js          XP, level, lencana
-    unlock.js                Aturan buka wilayah, challenge, posttest
-    storage/                 localStorage berversi + migrasi
-    store/ProgressProvider   State global (adaptor tamu/akun)
-    supabase/                Klien & adaptor RPC
-supabase/
-  schema.sql                 Tabel, RLS, fungsi penilaian & XP
-  seed.sql                   Dibuat otomatis dari data soal JavaScript (npm run seed:generate)
-scripts/                     Generator seed, uji E2E, uji SQL
-docs/                        Panduan Supabase, pengujian, deployment
-```
-
-## Perintah
-
-| Perintah | Fungsi |
+| Jenis beban | Penerapan dalam aplikasi |
 |---|---|
-| `npm run dev` | Server pengembangan |
-| `npm run build` / `npm start` | Build dan jalankan versi produksi |
-| `npm run py:dev` | Menjalankan backend Python lokal (port 5328) |
-| `npm run py:data` | Membuat ulang kunci soal untuk Python + fixture uji kesetaraan (setelah soal diubah) |
-| `npm test` | Unit test JavaScript (Vitest) |
-| `npm run test:py` | Uji backend Python (unittest), termasuk uji kesetaraan dengan JavaScript |
-| `npm run test:e2e` | Uji alur lengkap di browser (Playwright). Server harus berjalan di port 3123 |
-| `npm run test:journey` | Memainkan seluruh perjalanan lewat UI: pretest, 7 wilayah, 3 level challenge, posttest, XP, dan lencana |
-| `npm run test:maskot` | Audit maskot: ukuran Naru & Kaciro di setiap halaman dan memastikan tidak menutupi teks, tombol, soal, rumus, atau penanda peta (5 lebar layar) |
-| `npm run test:sfx` | Uji efek suara: file pengguna, volume, benar/salah/lencana/klik, tidak bertumpuk, tombol OFF, musik latar tetap |
-| `npm run test:music` | Uji musik latar: autoplay, autoplay diblokir, volume awal, ON/OFF, volume, berpindah halaman |
-| `npm run test:games` | Memainkan keenam mini-game sampai halaman hasil (Playwright) |
-| `npm run test:sql` | Uji skema SQL, RLS, dan fungsi RPC di PostgreSQL WASM (tanpa proyek Supabase) |
-| `npm run seed:generate` | Membuat ulang `supabase/seed.sql` setelah soal diubah |
+| ***Intrinsic load*** (kompleksitas materi) | Satu sifat dibahas di satu wilayah, dan wilayah terbuka berurutan dari yang paling dasar. Materi dipecah menjadi 7 bagian kecil. Latihan tersedia dalam 3 tingkat kesulitan. Asisten Belajar memakai *scaffolding* 5 tingkat dan kembali ke konsep dasar jika siswa mengulang kesalahan yang sama. |
+| ***Extraneous load*** (beban yang tidak perlu) | Notasi pangkat ditampilkan rapi (aᵐ). Soal pretest dan posttest ditampilkan satu per satu dengan navigasi nomor. Balasan asisten dibatasi maksimal 3 gelembung pendek tanpa simbol LaTeX dan markdown, berisi satu pertanyaan per giliran. Asisten otomatis mengetahui wilayah yang sedang dibuka siswa. Animasi dapat dikurangi. |
+| ***Germane load*** (beban yang membangun skema) | Laboratorium untuk bereksperimen, bagian Waspada! tentang kesalahan umum, Rangkuman, dan pembahasan. Di Asisten Belajar, jawaban benar ditanggapi dengan permintaan alasan (refleksi) dan satu tantangan baru. |
 
-Panduan lain:
+### C. *Rigorous Mathematical Thinking* (RMT)
 
-- [docs/PENGUJIAN.md](docs/PENGUJIAN.md): cara menguji dan daftar periksa manual
-- [docs/DEPLOY-VERCEL.md](docs/DEPLOY-VERCEL.md): deployment ke Vercel
-- [docs/SUPABASE.md](docs/SUPABASE.md): konfigurasi dan migrasi database
+RMT diterapkan berdasarkan sumber yang diberikan untuk proyek ini:
 
-## Aturan pembelajaran yang dipakai
+> Kinard, J. T. & Kozulin, A. (2008). *Rigorous Mathematical Thinking: Conceptual Formation in the Mathematics
+> Classroom*. Cambridge University Press.
 
-- **Pretest dulu.** Peta, materi, lab, latihan, dan game terkunci sampai pretest dikumpulkan.
-- **Wilayah selesai** jika semua bagian materi sudah dibuka, misi wilayah mendapat skor ≥ 60, dan tombol *Selesaikan Wilayah* ditekan.
-- Wilayah berikutnya terbuka setelah wilayah sebelumnya selesai. Treasure Temple terbuka setelah Wilayah 01–06 selesai.
-- **Jungle Challenge** terbuka setelah 7 wilayah selesai. Levelnya berurutan, dan lulus jika skor ≥ 70.
-- **Posttest** terbuka setelah 7 wilayah dan 3 level challenge selesai.
-- **XP**: wilayah 100, latihan 60, game 80, eksperimen lab 10 (bonus 50 jika semua dicoba), challenge 100/150/200, posttest 150. Mengulang aktivitas hanya memberi 5 XP, maksimal sekali per hari. Refresh tidak menambah XP.
-- **Level**: 1 = 0 XP, 2 = 200, 3 = 500, 4 = 900, 5 = 1.400, 6 = 2.000, 7 = 2.700.
+Ringkasan sumber disimpan di [`api/_lib/tutor/rmt_konfigurasi.py`](api/_lib/tutor/rmt_konfigurasi.py), lengkap
+dengan nomor halaman. RMT memadukan teori alat psikologis (*psychological tools*) dari Vygotsky dan pengalaman
+belajar termediasi (*Mediated Learning Experience*) dari Feuerstein. Proses pembentukan konsep RMT terdiri atas
+**3 fase dan 6 langkah** (hlm. 122–123):
+
+| Fase | Langkah |
+|---|---|
+| **I. Pengembangan Kognitif** (*Cognitive Development*) | **I-1** Mengapropriasi model dalam tugas kognitif sebagai alat psikologis umum berdasarkan hubungan struktur/fungsinya<br>**I-2** Mengerjakan tugas kognitif dengan alat psikologis untuk membangun proses kognitif tingkat tinggi |
+| **II. Konten sebagai Proses** (*Content as Process Development*) | **II-1** Membangun konsep dasar matematika dari pengalaman dan bahasa sehari-hari<br>**II-2** Menemukan dan merumuskan pola serta hubungan matematis<br>**II-3** Mengapropriasi alat psikologis khusus matematika (sistem bilangan bernilai tempat, garis bilangan, tabel, bidang koordinat, bahasa matematika) |
+| **III. Praktik Konstruksi Konseptual Kognitif** (*Cognitive Conceptual Construction Practice*) | **III-1** Berlatih memakai alat khusus matematika untuk mengatur fungsi kognitif dalam membangun pemahaman konsep |
+
+Unsur RMT lain yang juga dipakai dari sumber tersebut:
+
+- **Kriteria mediasi** (hlm. 77–81): intensionalitas–resiprositas, transendensi, mediasi makna, dan mediasi rasa kompeten.
+- **Fungsi kognitif tiga tingkat** (Tabel 4.1, hlm. 86–88), misalnya membandingkan, mendefinisikan masalah, dan memberi
+  bukti logis matematis.
+- **Enam konsep inti** (hlm. 120): kuantitas, hubungan, representasi, generalisasi-abstraksi, presisi, dan logika/bukti.
+
+**Penerapan di Asisten Belajar.** Kaciro berperan sebagai **mediator**, bukan pemberi jawaban jadi. Pada setiap
+giliran, server menambahkan penekanan langkah RMT sesuai situasi siswa. Contohnya:
+
+- Pertanyaan "kenapa 2⁰ = 1?" dijawab dengan mengajak siswa mengamati pola 2³ → 2² → 2¹ (langkah II-2).
+- Jawaban benar ditanggapi dengan permintaan bukti logis dan soal baru (langkah III-1).
+
+Pemetaan situasi ke langkah RMT dan contoh pertanyaan pemantik merupakan **penerapan aplikasi ini** untuk materi
+bilangan berpangkat, bukan kutipan buku, dan ditandai demikian di kode. Buku menegaskan bahwa proses RMT tidak
+berlangsung kaku-linear (hlm. 122). Asisten juga dilarang menambah tahap atau teori RMT di luar sumber.
+
+## 5. Integrasi Artificial Intelligence
+
+Fitur **Asisten Belajar Kaciro & Naru** memakai **Google Gemini API** (model bawaan `gemini-3.5-flash-lite`). Siswa
+membukanya lewat tombol melayang di pojok kanan bawah. Kaciro membimbing, sedangkan Naru menyemangati.
+
+AI berfungsi sebagai **pendamping belajar**, bukan mesin pencari jawaban. Aturannya ditegakkan oleh **backend
+Python**, bukan hanya oleh instruksi ke Gemini:
+
+| Peran | Cara kerja |
+|---|---|
+| **Memberi pertanyaan pemantik** | Respons pertama terhadap soal berupa satu pertanyaan yang mengajak siswa mengamati soal. |
+| **Membimbing bertahap** | 5 tingkat bantuan: pemantik → konsep → strategi → contoh terbimbing (dengan angka berbeda) → penjelasan lengkap. Tingkat naik satu per satu. |
+| **Petunjuk sesuai kesulitan** | Backend memeriksa jawaban siswa secara **eksak** dan mendeteksi miskonsepsi, misalnya aᵐ × aⁿ = aᵐˣⁿ atau a⁰ = 0. Jika kesalahan yang sama berulang, asisten kembali ke konsep dasar. |
+| **Tidak langsung memberi jawaban akhir** | Nilai akhir dihitung server dan dilarang muncul sebelum tingkat 4. Jika Gemini tetap menyebutkannya, server meminta Gemini mengulang jawabannya. |
+| **Mendukung pengelolaan *Cognitive Load*** | Balasan maksimal 3 gelembung pendek, satu langkah per giliran, dan tanpa simbol yang membingungkan. |
+| **Mengikuti pendekatan RMT** | Setiap giliran mendapat fokus langkah RMT (lihat [Bagian 4C](#c-rigorous-mathematical-thinking-rmt)). |
+
+**Alur data:** browser → `POST /api/tutor` (Python) → validasi dan batas laju → analisis pedagogis → Google Gemini →
+pembersihan dan pemeriksaan balasan → browser. Identitas siswa tidak dikirim ke Gemini, hanya isi percakapan dan
+nama wilayah yang sedang dibuka. Jika kuota Gemini habis, koneksi gagal, atau kunci belum dipasang, siswa melihat
+pesan yang ramah dan tombol **Coba lagi**. Detail lengkap ada di [docs/ASISTEN-BELAJAR-GEMINI.md](docs/ASISTEN-BELAJAR-GEMINI.md).
+
+## 6. Teknologi yang Digunakan
+
+| Bagian | Teknologi |
+|---|---|
+| **Bahasa pemrograman** | JavaScript (frontend), Python 3 (backend) |
+| **Frontend** | Next.js 16 (App Router), React 19, Tailwind CSS 4, Framer Motion, Lucide React, Recharts, ilustrasi SVG buatan sendiri |
+| **Backend** | Fungsi serverless Python di `api/` yang hanya memakai pustaka standar: penilaian jawaban (`/api/nilai`), perhitungan pangkat (`/api/pangkat`), status (`/api/status`), dan Asisten Belajar (`/api/tutor`) |
+| **Kecerdasan buatan** | Google Gemini API (REST, dipanggil hanya dari server) |
+| **Penyimpanan** | `localStorage` browser (mode tamu, bawaan). Supabase Auth dan PostgreSQL dengan Row Level Security (mode akun, opsional) |
+| **Hosting** | Vercel (frontend dan fungsi Python) |
+| **Pengujian** | Vitest, Python `unittest`, Playwright (uji browser), PGlite (uji SQL) |
+| **Alat pengembangan** | Visual Studio Code, Git dan GitHub, Node.js, npm |
+
+## 7. Tampilan Aplikasi
+
+Semua gambar berikut adalah tangkapan layar asli dari aplikasi. Nama "Dimas" adalah contoh data siswa.
+
+| Masuk penjelajah (nama dan kelas, tanpa password) | Pretest sebelum materi |
+|:---:|:---:|
+| <img src="docs/screenshots/02-masuk-penjelajah.png" alt="Masuk penjelajah" width="420"> | <img src="docs/screenshots/03-pretest.png" alt="Pretest" width="420"> |
+| **Camp Penjelajah** | **Peta petualangan 7 wilayah** |
+| <img src="docs/screenshots/04-camp.png" alt="Camp Penjelajah" width="420"> | <img src="docs/screenshots/05-peta.png" alt="Peta petualangan" width="420"> |
+| **Materi wilayah** | **Laboratorium** |
+| <img src="docs/screenshots/06-wilayah.png" alt="Materi wilayah" width="420"> | <img src="docs/screenshots/07-laboratorium.png" alt="Laboratorium" width="420"> |
+| **Arena mini-game** | **Asisten Belajar: sambutan Kaciro & Naru** |
+| <img src="docs/screenshots/08-mini-game.png" alt="Mini-game" width="420"> | <img src="docs/screenshots/09-asisten-sambutan.png" alt="Asisten Belajar" width="420"> |
+| **Asisten Belajar: bimbingan Gemini** | **Tampilan ponsel** |
+| <img src="docs/screenshots/10-asisten-gemini.png" alt="Balasan Gemini" width="420"> | <img src="docs/screenshots/11-camp-hp.png" alt="Tampilan ponsel" width="200"> |
+
+Pada gambar "bimbingan Gemini", siswa menulis *"Aku bingung mengerjakan 2³ × 2⁴"*. Kaciro tidak langsung memberi
+jawaban, melainkan bertanya apakah basis kedua bilangan sudah sama.
+
+## 8. Struktur Folder
+
+```
+Aplikasi_JejakSangEksponen/
+├── api/                        Backend Python (fungsi serverless Vercel)
+│   ├── nilai.py                POST /api/nilai: menilai jawaban
+│   ├── pangkat.py              /api/pangkat: perhitungan pangkat eksak untuk Laboratorium
+│   ├── status.py               GET /api/status: cek kesehatan backend
+│   ├── tutor.py                /api/tutor: Asisten Belajar (Gemini)
+│   └── _lib/
+│       ├── penilaian.py        Logika penilaian (normalisasi isian, pecahan setara)
+│       ├── pangkat.py          Perhitungan pangkat eksak
+│       ├── data_soal.py        Kunci soal (dibuat otomatis: npm run py:data)
+│       └── tutor/
+│           ├── gemini.py           Klien REST Gemini dan penanganan error
+│           ├── prompt.py           Instruksi sistem (persona, Cognitive Load, literasi)
+│           ├── pedagogi.py         Mesin scaffolding dan soal cerita
+│           ├── analisis.py         Pemeriksa jawaban eksak dan detektor miskonsepsi
+│           ├── sesi.py             Validasi, riwayat, batas laju
+│           ├── rmt.py              Penyusun bagian RMT untuk prompt
+│           └── rmt_konfigurasi.py  Ringkasan RMT dari Kinard & Kozulin (2008)
+├── backend/dev_server.py       Server Python lokal (port 5328), membaca .env.local
+├── src/                        Frontend JavaScript (Next.js)
+│   ├── app/                    Halaman: landing, mulai, pretest, camp, peta, wilayah,
+│   │                           lab, latihan, game, challenge, posttest, perkembangan, profil
+│   ├── components/             characters, scenery, map, region, quiz, lab, games,
+│   │                           tutor (Asisten Belajar), layout, ui, results, auth
+│   ├── data/                   Materi 7 wilayah, pretest/posttest, bank soal, game, challenge
+│   └── lib/                    Logika pangkat, penilaian, gamifikasi, penyimpanan, suara, klien tutor
+├── tests/                      Uji Python (backend, Asisten Belajar)
+├── scripts/                    Uji browser (Playwright), generator data, Gemini tiruan untuk uji
+├── supabase/                   Skema dan seed database (mode akun, opsional)
+├── docs/                       Dokumentasi tambahan dan screenshot
+├── public/                     Ikon aplikasi
+├── .env.example                Contoh konfigurasi tanpa nilai rahasia
+├── jalankan.cmd                Menjalankan aplikasi di Windows dengan sekali klik
+├── jalankan-dev.cmd            Mode pengembangan di Windows
+└── package.json / requirements.txt
+```
+
+## 9. Instalasi dan Cara Menjalankan
+
+### Prasyarat
+
+- **Node.js 20 atau lebih baru** (diuji dengan Node.js 26)
+- **Python 3.9 atau lebih baru** (diuji dengan Python 3.14). Backend tidak memerlukan `pip install`.
+- **API key Google Gemini** (gratis) dari <https://aistudio.google.com/apikey>. Ini hanya dibutuhkan untuk Asisten Belajar;
+  fitur lain tetap berjalan tanpa kunci.
+
+### Langkah-langkah
+
+**1. Clone repository dan instal dependency**
+
+```bash
+git clone https://github.com/msyabntni/Aplikasi_JejakSangEksponen.git
+cd Aplikasi_JejakSangEksponen
+npm install
+```
+
+**2. Buat file konfigurasi `.env.local`** dari contoh yang tersedia:
+
+```bash
+cp .env.example .env.local        # Windows (Command Prompt): copy .env.example .env.local
+```
+
+**3. Isi Gemini API key** di `.env.local` (file ini tidak ikut terunggah ke GitHub):
+
+```env
+GEMINI_API_KEY=isi_dengan_api_key_anda
+```
+
+**4. Jalankan backend Python** (terminal pertama):
+
+```bash
+python backend/dev_server.py
+```
+
+Server berjalan di `http://127.0.0.1:5328` dan menampilkan `GEMINI_API_KEY: terpasang` jika kunci sudah terbaca.
+
+**5. Jalankan frontend** (terminal kedua):
+
+```bash
+npm run dev
+```
+
+**6. Buka aplikasi** di <http://localhost:3000>. Semua permintaan `/api/*` otomatis diteruskan ke backend Python.
+
+> **Cara cepat di Windows:** klik dua kali `jalankan.cmd` (mode produksi) atau `jalankan-dev.cmd` (mode pengembangan).
+> Skrip ini menginstal dependency dan membuka aplikasi secara otomatis. Skrip memakai Node.js portable di
+> `%LOCALAPPDATA%\node-portable\node-v26.13.1-win-x64`, jadi Node.js tidak perlu dipasang ke sistem.
+
+Untuk mode produksi secara manual, gunakan `npm run build` lalu `npm start`.
+
+### Deployment ke Vercel
+
+1. Hubungkan repository ini ke Vercel. Vercel otomatis mengenali Next.js dan fungsi Python di folder `api/`.
+2. Buka **Project → Settings → Environment Variables**, tambahkan `GEMINI_API_KEY`, lalu deploy ulang.
+
+Panduan lengkap: [docs/DEPLOY-VERCEL.md](docs/DEPLOY-VERCEL.md) dan [docs/ASISTEN-BELAJAR-GEMINI.md](docs/ASISTEN-BELAJAR-GEMINI.md).
+Mode akun Supabase (opsional) dijelaskan di [docs/SUPABASE.md](docs/SUPABASE.md).
+
+## 10. Konfigurasi Keamanan API Key
+
+- API key Gemini **hanya dibaca oleh server Python** (`api/_lib/tutor/gemini.py`) melalui variabel lingkungan
+  `GEMINI_API_KEY`. Kunci ini **tidak pernah dikirim ke browser** dan tidak ada di kode frontend.
+- `.env`, `.env.local`, dan variasinya tercantum di [`.gitignore`](.gitignore), sehingga tidak ikut terunggah ke GitHub.
+- Di Vercel, kunci disimpan sebagai *Environment Variable* dan tidak tertulis di kode.
+- Endpoint status (`GET /api/tutor`) hanya melaporkan apakah kunci sudah terpasang, tidak pernah nilainya.
+- Server membatasi jumlah pesan per alamat IP (bawaan 40 per menit dan 800 per jam) untuk mencegah penyalahgunaan kuota.
+
+Isi [`.env.example`](.env.example) (tanpa nilai rahasia):
+
+```env
+# Mode akun (opsional). Kosongkan untuk mode tamu saja.
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+
+# Asisten Belajar (Gemini API): hanya dibaca server, tidak pernah dikirim ke browser
+GEMINI_API_KEY=
+GEMINI_MODEL=                 # opsional, bawaan: gemini-3.5-flash-lite
+TUTOR_BATAS_PER_MENIT=        # opsional, bawaan: 40
+TUTOR_BATAS_PER_JAM=          # opsional, bawaan: 800
+```
+
+> Jangan pernah menuliskan API key asli di README, kode, atau commit. Jika kunci terlanjur tersebar, hapus kunci
+> tersebut di Google AI Studio lalu buat kunci baru.
+
+## 11. Pengujian
+
+| Perintah | Yang diuji |
+|---|---|
+| `npm test` | Unit test JavaScript (Vitest): logika pangkat, penilaian, gamifikasi, penyimpanan, klien tutor |
+| `npm run test:py` | Backend Python: penilaian, kesetaraan hasil JavaScript dan Python, Asisten Belajar (analisis, scaffolding, RMT, klien Gemini) |
+| `npm run test:e2e` | Alur lengkap di browser (Playwright) |
+| `npm run test:journey` | Seluruh perjalanan lewat UI: pretest, 7 wilayah, challenge, posttest |
+| `npm run test:games` | Keenam mini-game sampai halaman hasil |
+| `npm run test:asisten` | Asisten Belajar di ponsel dan laptop dengan Gemini tiruan (tanpa biaya kuota) |
+| `npm run test:sql` | Skema, RLS, dan fungsi database di PostgreSQL WASM |
+
+Panduan lengkap: [docs/PENGUJIAN.md](docs/PENGUJIAN.md).
+
+## 12. Pengembangan Proyek
+
+Aplikasi ini dikembangkan sebagai **proyek pembelajaran mata kuliah Algoritma dan Pemrograman** oleh:
+
+**Masya Bantani**
+Program Studi Pendidikan Matematika, Fakultas Keguruan dan Ilmu Pendidikan,
+Universitas Sultan Ageng Tirtayasa (2026)
+
+Pengembangan memperhatikan tiga landasan: ***Mathematical Literacy***, ***Cognitive Load Theory***, dan
+***Rigorous Mathematical Thinking* (RMT)**. Dari sisi algoritma dan pemrograman, proyek ini mencakup:
+
+- Perhitungan pangkat eksak dengan bilangan bulat besar dan pecahan
+- Normalisasi dan penilaian jawaban isian
+- Aturan buka-kunci wilayah
+- Sistem XP yang tidak bertambah ganda
+- Mesin keputusan *scaffolding*
+- Detektor miskonsepsi berbasis parser ekspresi
+- Integrasi API kecerdasan buatan yang aman
+
+## 13. Penutup
+
+Jejak Sang Eksponen diharapkan menjadi media pembelajaran matematika yang interaktif, menyenangkan, dan bermakna.
+Siswa tidak hanya menghafal rumus sifat bilangan berpangkat, tetapi juga memahami asal-usulnya, menerapkannya pada
+masalah nyata, dan terbiasa berpikir matematis secara cermat bersama Kaciro dan Naru. Ke depannya, aplikasi ini dapat
+dikembangkan untuk materi matematika lain dengan pendekatan yang sama.
+
+<div align="center">
+
+**Ikuti Jejaknya, Taklukkan Kekuatan Pangkat!** 🌿
+
+</div>

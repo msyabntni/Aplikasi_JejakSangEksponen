@@ -83,6 +83,9 @@ def susun(*, konteks: dict | None, topik: str | None, langkah) -> str:
     if topik in TOPIK:
         bagian.append(f"TOPIK YANG SEDANG DIBAHAS: {TOPIK[topik]}.")
     bagian.append(f"MODE: {langkah.mode}. TINGKAT BANTUAN SAAT INI: {langkah.tingkat} (0 = belum ada bantuan, 5 = penjelasan lengkap).")
+    fokus = rmt.fokus_giliran(langkah.mode)
+    if fokus:
+        bagian.append(fokus)
     for f in langkah.fakta:
         bagian.append(f"FAKTA PEMERIKSAAN: {f}")
     for i in langkah.instruksi:

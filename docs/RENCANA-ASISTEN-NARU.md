@@ -3,6 +3,7 @@
 > **Pembaruan 27 Nov 2026:** atas permintaan pengguna, mesin AI diganti dari DeepSeek ke **Gemini API**
 > (`GEMINI_API_KEY`). Implementasi & panduan terbaru: [ASISTEN-BELAJAR-GEMINI.md](ASISTEN-BELAJAR-GEMINI.md).
 > Bagian tentang DeepSeek di bawah disimpan sebagai riwayat audit/rencana awal.
+> **Pembaruan 28 Nov 2026:** RMT kini aktif berdasarkan Kinard & Kozulin (2008). Lihat `api/_lib/tutor/rmt_konfigurasi.py`.
 
 Status:
 - **FASE 1 selesai** (audit + rencana).

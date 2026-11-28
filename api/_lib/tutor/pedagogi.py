@@ -18,6 +18,9 @@ Aturan adaptif:
   - jawaban salah (diperiksa eksak)                           → tingkat naik 1, sebutkan letak kesalahan
   - miskonsepsi yang SAMA muncul ≥ 2 kali, atau salah 3× beruntun → kembali ke konsep dasar (tingkat ≥ 4)
   - jawaban benar                                             → tingkat kembali 0, minta alasan, tantangan sedikit lebih sulit
+  - SOAL CERITA (literasi matematis) → satu tahap per giliran, berurutan:
+      diketahui → ditanyakan → model matematika → strategi/sifat → perhitungan → tafsir sesuai konteks → cek kewajaran
+    soal cerita baru selalu dimulai dari tahap "diketahui"; hasil benar pada soal cerita → minta tafsir + cek kewajaran
 """
 
 from __future__ import annotations
@@ -50,6 +53,29 @@ _BINGUNG = re.compile(r"\b(bingung|ga(k)? ?(ngerti|paham|tau|tahu)|nggak? ?(nger
 _TANYA_ALASAN = re.compile(r"\b(kenapa|mengapa|kok|knp|apa alasan(nya)?|dari mana|bagaimana bisa|gimana bisa|bukannya)\b", re.I)
 _MINTA_JAWABAN = re.compile(r"(langsung|kasih|beri(kan)?|kasi|minta|apa|sebut(kan)?)\s+(aja\s+)?(jawab(an)?(nya)?|hasil(nya)?)|jawabannya\s+(apa|berapa)|kunci jawaban", re.I)
 
+GILIRAN_CERITA = 10  # berapa giliran sebuah soal cerita dianggap masih dibahas
+
+TAHAP_LITERASI = (
+    "informasi yang DIKETAHUI",
+    "yang DITANYAKAN",
+    "MODEL matematika",
+    "STRATEGI/sifat yang dipakai",
+    "PERHITUNGAN",
+    "MENAFSIRKAN hasil sesuai konteks soal",
+    "MEMERIKSA KEWAJARAN hasil",
+)
+_KATA_CERITA = re.compile(
+    r"\b(mula-mula|awalnya|semula|setiap|tiap|setelah|selama|berapa banyak|berapa jumlah|banyaknya|membelah|bakteri|amoeba|virus|sel|"
+    r"tabungan|uang|rupiah|lipat|dilipat|jam|menit|detik|hari|minggu|bulan|tahun|cm|meter|km|kg|gram|byte|kb|mb|gb|orang|buah|kotak|lantai)\b",
+    re.I,
+)
+
+
+def soal_cerita(teks: str) -> bool:
+    """Heuristik: pesan berupa soal cerita/kontekstual (bukan sekadar ekspresi angka)."""
+    return len(teks) >= 60 and len(set(m.lower() for m in _KATA_CERITA.findall(teks))) >= 2 and bool(re.search(r"\?|berapa|tentukan|hitung", teks, re.I))
+
+
 # pertanyaan cepat dari UI → mode
 MODE_CEPAT = {
     "belum-paham": "pengenalan",
@@ -68,6 +94,7 @@ class Jejak:
     benar_beruntun: int = 0
     petunjuk: int = 0
     miskonsepsi: dict[str, int] = field(default_factory=dict)
+    cerita: int = 0  # sisa giliran pembahasan SOAL CERITA yang sedang aktif (tidak ikut terpotong seperti riwayat)
 
     @classmethod
     def dari(cls, data) -> "Jejak":
@@ -80,10 +107,10 @@ class Jejak:
 
         mk = data.get("miskonsepsi", {})
         mk = {k: max(0, min(int(v), 99)) for k, v in mk.items() if k in MISKONSEPSI and isinstance(v, (int, float))} if isinstance(mk, dict) else {}
-        return cls(angka("salah_beruntun"), angka("benar_beruntun"), angka("petunjuk"), mk)
+        return cls(angka("salah_beruntun"), angka("benar_beruntun"), angka("petunjuk"), mk, angka("cerita"))
 
     def ke_dict(self) -> dict:
-        return {"salah_beruntun": self.salah_beruntun, "benar_beruntun": self.benar_beruntun, "petunjuk": self.petunjuk, "miskonsepsi": dict(self.miskonsepsi)}
+        return {"salah_beruntun": self.salah_beruntun, "benar_beruntun": self.benar_beruntun, "petunjuk": self.petunjuk, "miskonsepsi": dict(self.miskonsepsi), "cerita": self.cerita}
 
 
 @dataclass
@@ -97,8 +124,16 @@ class LangkahPedagogis:
     analisis: list[dict]
 
 
-def tentukan_langkah(aksi: str, pesan: str, tingkat: int, jejak: Jejak, cepat: str | None = None) -> LangkahPedagogis:
+def tentukan_langkah(aksi: str, pesan: str, tingkat: int, jejak: Jejak, cepat: str | None = None, riwayat: list[dict] | None = None) -> LangkahPedagogis:
     tingkat = max(0, min(int(tingkat), TINGKAT_MAKS))
+    cerita_baru = aksi == "chat" and not cepat and soal_cerita(pesan)
+    if aksi == "topik" or cepat:
+        jejak.cerita = 0  # siswa berganti arah: soal cerita sebelumnya tidak lagi aktif
+    elif cerita_baru:
+        jejak.cerita = GILIRAN_CERITA
+    cerita_sesi = cerita_baru or jejak.cerita > 0 or any(m.get("peran") == "siswa" and soal_cerita(m.get("teks", "")) for m in (riwayat or []))
+    if not cerita_baru and jejak.cerita > 0:
+        jejak.cerita -= 1
     instruksi: list[str] = []
     fakta: list[str] = []
     rahasia: list[str] = []
@@ -129,6 +164,14 @@ def tentukan_langkah(aksi: str, pesan: str, tingkat: int, jejak: Jejak, cepat: s
                 "latihan": "Siswa ingin latihan. Kaciro memberi SATU soal latihan sesuai topik yang sedang dibahas/halaman yang dibuka, tingkat mudah–sedang. JANGAN sertakan jawabannya; minta siswa mengirim jawabannya.",
             }[mode]
         )
+    elif cerita_baru:
+        mode = "soal-cerita"
+        tingkat = max(tingkat, 1)
+        instruksi.append(
+            "Siswa memberikan SOAL CERITA. Terapkan literasi matematis tahap demi tahap. Giliran ini HANYA tahap 1: Naru menyemangati singkat; "
+            "Kaciro meminta siswa menyebutkan informasi yang DIKETAHUI dari soal (boleh mencontohkan cara menulis SATU informasi). "
+            "JANGAN menghitung, JANGAN menyebut berapa kali membelah/model/jawaban, JANGAN melompat ke strategi."
+        )
     else:
         pernyataan = periksa_pernyataan(pesan)
         for p in pernyataan:
@@ -150,10 +193,17 @@ def tentukan_langkah(aksi: str, pesan: str, tingkat: int, jejak: Jejak, cepat: s
             jejak.salah_beruntun, jejak.benar_beruntun = 0, jejak.benar_beruntun + 1
             for p in pernyataan:
                 fakta.append(f"Pemeriksaan eksak: {p.teks} BENAR (keduanya bernilai {p.nilai_kiri}).")
-            instruksi.append(
-                "Jawaban siswa BENAR. Naru memuji singkat dan tulus. Kaciro meminta siswa menjelaskan ALASAN/sifat yang dipakai "
-                "(refleksi), lalu memberi SATU soal yang sedikit lebih menantang."
-            )
+            if cerita_sesi:
+                instruksi.append(
+                    "Perhitungan siswa pada SOAL CERITA ini BENAR. Naru memuji singkat. Kaciro meminta siswa MENAFSIRKAN hasil sesuai konteks soal "
+                    "(menulis kalimat kesimpulan dengan satuan/objek soal) dan MEMERIKSA KEWAJARAN hasil (mis. cek beberapa langkah awal pola). "
+                    "Jangan langsung memberi soal baru pada giliran ini."
+                )
+            else:
+                instruksi.append(
+                    "Jawaban siswa BENAR. Naru memuji singkat dan tulus. Kaciro meminta siswa menjelaskan ALASAN/sifat yang dipakai "
+                    "(refleksi), lalu memberi SATU soal yang sedikit lebih menantang."
+                )
             if jejak.benar_beruntun >= 3:
                 instruksi.append("Siswa sudah benar beberapa kali berturut-turut: tantangannya boleh berupa soal cerita sederhana atau gabungan dua sifat.")
         elif salah:
@@ -204,6 +254,13 @@ def tentukan_langkah(aksi: str, pesan: str, tingkat: int, jejak: Jejak, cepat: s
                 instruksi.append(f"Tingkat bantuan: {tingkat} ({NAMA_TINGKAT[tingkat]}). {INSTRUKSI_TINGKAT[tingkat]}")
             if mode == "percakapan":
                 instruksi.append("Tanggapi pesan siswa sesuai aturan umum. Bila berupa pertanyaan konsep, jelaskan satu konsep dengan satu contoh lalu cek pemahaman.")
+
+    if cerita_sesi and not cerita_baru and mode in ("percakapan", "soal-ditanyakan", "bingung", "jawaban-salah", "petunjuk"):
+        instruksi.append(
+            "Percakapan ini membahas SOAL CERITA. Tentukan dari riwayat tahap literasi mana yang sudah dilalui siswa ("
+            + " → ".join(TAHAP_LITERASI)
+            + "), akui tahap yang sudah benar, lalu bimbing HANYA tahap berikutnya. Satu tahap per giliran."
+        )
 
     if tingkat >= 4:
         rahasia = []  # sudah boleh menunjukkan jawaban lengkap

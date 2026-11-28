@@ -96,6 +96,31 @@ class UjiPedagogi(unittest.TestCase):
         # jawaban yang ditanyakan konfirmasinya tetap diperiksa sebagai jawaban
         self.assertEqual(tentukan_langkah("chat", "2^-3 = -8 kan?", 0, Jejak()).mode, "jawaban-salah")
 
+    def test_soal_cerita_dimulai_dari_yang_diketahui(self):
+        soal = "Sebuah amoeba membelah diri menjadi 2 setiap 30 menit. Mula-mula ada 5 amoeba. Berapa banyak amoeba setelah 3 jam? aku bingung"
+        l = tentukan_langkah("chat", soal, 0, Jejak())
+        self.assertEqual(l.mode, "soal-cerita")
+        self.assertTrue(any("DIKETAHUI" in i and "JANGAN menghitung" in i for i in l.instruksi))
+        self.assertFalse(tentukan_langkah("chat", "berapa 2^3 × 2^2?", 0, Jejak()).mode == "soal-cerita")
+
+    def test_soal_cerita_lanjut_tahap_berikutnya_dan_tafsir_hasil(self):
+        riwayat = [{"peran": "siswa", "teks": "Sebuah amoeba membelah diri menjadi 2 setiap 30 menit. Mula-mula ada 5 amoeba. Berapa banyak amoeba setelah 3 jam?"}, {"peran": "kaciro", "teks": "Apa yang diketahui?"}]
+        l = tentukan_langkah("chat", "mula-mula 5, membelah 2 tiap 30 menit", 1, Jejak(), riwayat=riwayat)
+        self.assertTrue(any("tahap literasi" in i for i in l.instruksi))
+        l = tentukan_langkah("chat", "5 × 2^6 = 320", 1, Jejak(), riwayat=riwayat)
+        self.assertEqual(l.mode, "jawaban-benar")
+        self.assertTrue(any("MENAFSIRKAN" in i and "KEWAJARAN" in i for i in l.instruksi))
+
+    def test_soal_cerita_tetap_diingat_walau_riwayat_terpotong(self):
+        soal = "Sebuah amoeba membelah diri menjadi 2 setiap 30 menit. Mula-mula ada 5 amoeba. Berapa banyak amoeba setelah 3 jam?"
+        l = tentukan_langkah("chat", soal, 0, Jejak())
+        j = Jejak.dari(l.jejak.ke_dict())  # bolak-balik lewat klien
+        for _ in range(3):
+            j = tentukan_langkah("chat", "oke lanjut", 1, j, riwayat=[]).jejak
+        l = tentukan_langkah("chat", "5 × 2^6 = 320", 1, j, riwayat=[])  # riwayat tidak lagi memuat soal
+        self.assertTrue(any("MENAFSIRKAN" in i for i in l.instruksi))
+        self.assertEqual(tentukan_langkah("topik", "", 0, l.jejak).jejak.cerita, 0)
+
     def test_petunjuk_naik_bertahap_tidak_melompat(self):
         t = 0
         for harap in (1, 2, 3, 4, 5, 5):
@@ -121,8 +146,24 @@ class UjiPromptDanSesi(unittest.TestCase):
     def test_prompt_memuat_peran_konteks_dan_rmt_tidak_dikarang(self):
         l = tentukan_langkah("chat", "berapa 2^3 × 2^2?", 0, Jejak())
         s = prompt.susun(konteks={"label": "Wilayah 02", "wilayah": {"kode": "02", "nama": "MULTIPLICATION VALLEY", "judul": "Perkalian"}}, topik="perkalian", langkah=l)
-        for kata in ("KACIRO", "NARU", "Wilayah 02", "Cognitive Load", "Literasi matematis", "JANGAN menyebutkan hasil akhir (32)", "BELUM tersedia"):
+        for kata in ("KACIRO", "NARU", "Wilayah 02", "Cognitive Load", "Literasi matematis", "JANGAN menyebutkan hasil akhir (32)", "Kinard", "Fase I", "FOKUS RMT GILIRAN INI: [I-2]"):
             self.assertIn(kata, s)
+
+    def test_rmt_lengkap_dari_sumber_dan_tidak_dikarang(self):
+        from _lib.tutor import rmt, rmt_konfigurasi as k
+        self.assertTrue(rmt.aktif())
+        self.assertEqual([t["id"] for t in k.TAHAPAN], ["I-1", "I-2", "II-1", "II-2", "II-3", "III-1"])
+        wajib = ("fase", "nama", "halaman", "tujuan_pembelajaran", "aktivitas_siswa", "peran_ai", "contoh_pertanyaan_pemantik", "indikator_keberhasilan")
+        for t in k.TAHAPAN:
+            self.assertTrue(all(t.get(f) for f in wajib), t["id"])
+        ids = {t["id"] for t in k.TAHAPAN}
+        for mode, tahap in k.MODE_KE_TAHAP.items():
+            self.assertTrue(set(tahap) <= ids, mode)
+        s = rmt.bagian_prompt()
+        self.assertIn("jangan menambah tahap", s)
+        self.assertEqual(rmt.fokus_giliran("percakapan"), "")
+        self.assertIn("[III-1]", rmt.fokus_giliran("jawaban-benar"))
+        self.assertIn("BELUM tersedia", rmt.bagian_prompt({"status": "MENUNGGU", "tahapan": []}))
 
     def test_validasi(self):
         with self.assertRaises(sesi.PermintaanTidakValid):

@@ -86,8 +86,12 @@ Variabel opsional: `GEMINI_MODEL`, `TUTOR_BATAS_PER_MENIT` (bawaan 40), `TUTOR_B
 | Konteks halaman | wilayah/halaman yang sedang dibuka dikirim (tanpa identitas siswa) |
 | Memori percakapan | 8 pesan terakhir + catatan sesi (`jejak`) selama sesi browser |
 
-**RMT (Rigorous Mathematical Thinking):** menunggu dokumen dosen. Isi `api/_lib/tutor/rmt_konfigurasi.py`
-(STATUS = "AKTIF" + daftar TAHAPAN) persis sesuai sumber; sebelum itu Gemini diminta tidak menyebut tahapan RMT apa pun.
+**RMT (Rigorous Mathematical Thinking): aktif.** Sumber: Kinard, J. T. & Kozulin, A. (2008). *Rigorous Mathematical
+Thinking: Conceptual Formation in the Mathematics Classroom*. Cambridge University Press. `api/_lib/tutor/rmt_konfigurasi.py`
+memuat 3 fase dan 6 langkah proses RMT persis dari hlm. 122–123, kriteria mediasi (hlm. 77–81), fungsi kognitif Tabel 4.1
+(hlm. 86–88), dan 6 konsep inti (hlm. 120). Setiap giliran, `rmt.fokus_giliran()` menambahkan penekanan langkah RMT sesuai
+mode pedagogis (`MODE_KE_TAHAP`). Pemetaan ini dan contoh pertanyaan pemantik adalah **penerapan aplikasi**, bukan kutipan
+buku, dan ditandai demikian di berkasnya. Gemini dilarang menambah tahap atau teori RMT di luar isi tersebut.
 
 ## 5. Pengujian
 
@@ -111,7 +115,7 @@ E2E_CHANNEL=msedge npm run test:asisten
 | `api/_lib/tutor/pedagogi.py` | Mesin keputusan scaffolding |
 | `api/_lib/tutor/analisis.py` | Pemeriksa eksak & detektor miskonsepsi |
 | `api/_lib/tutor/sesi.py` | Validasi, riwayat, pembersihan jawaban, batas laju |
-| `api/_lib/tutor/rmt.py`, `rmt_konfigurasi.py` | Konfigurasi RMT (menunggu dokumen dosen) |
+| `api/_lib/tutor/rmt.py`, `rmt_konfigurasi.py` | Konfigurasi RMT dari Kinard & Kozulin (2008) dan fokus per giliran |
 | `backend/dev_server.py` | Server Python lokal; kini membaca `.env.local` |
 | `src/components/tutor/AsistenBelajar.jsx` | Tombol melayang + panel chat |
 | `src/lib/tutor/client.js`, `konteks.js`, `topik.js` | Klien API, konteks halaman, daftar topik |
