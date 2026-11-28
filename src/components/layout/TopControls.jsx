@@ -7,6 +7,7 @@ import { useStore } from "@/lib/store/ProgressProvider";
 import { Modal } from "../ui/Panels";
 import Naru from "../characters/Naru";
 import Kaciro from "../characters/Kaciro";
+import { TombolInstall } from "../pwa/Pwa";
 
 export function InfoModal({ open, onClose }) {
   const { accountEnabled } = useStore();
@@ -35,6 +36,7 @@ export function InfoModal({ open, onClose }) {
         <p className="text-sm">
           Tombol suara dan animasi ada di bagian atas layar. Animasi juga otomatis dikurangi jika perangkatmu meminta &quot;kurangi gerakan&quot;.
         </p>
+        <TombolInstall size="sm" className="pt-1" />
       </div>
     </Modal>
   );

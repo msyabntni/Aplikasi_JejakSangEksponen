@@ -17,6 +17,7 @@ import { MathText } from "../ui/MathText";
 import { BATAS_PESAN, PERTANYAAN_CEPAT, statusAsisten, tanyaAsisten, validasiPesan } from "@/lib/tutor/client";
 import { konteksHalaman, naruBolehTampil } from "@/lib/tutor/konteks";
 import { getTopik, TOPIK } from "@/lib/tutor/topik";
+import { usePwa } from "../pwa/Pwa";
 
 const KUNCI = "jse-asisten-v2";
 const MAKS_DISIMPAN = 60;
@@ -238,6 +239,8 @@ const LETAK = {
 /** @param {{ letak?: "bawah" | "atas-header" | "atas" }} props */
 export function AsistenBelajar({ letak = "bawah" } = {}) {
   const L = LETAK[letak] ?? LETAK.bawah;
+  const pwa = usePwa();
+  const offline = pwa ? !pwa.online : false;
   // tombol "Putar musik latar" (kiri bawah HP) digeser naik hanya bila asisten ada di atas navigasi bawah
   useEffect(() => {
     if (letak !== "bawah") return;
@@ -374,7 +377,9 @@ export function AsistenBelajar({ letak = "bawah" } = {}) {
 
   const saran = konteks.topikSaran;
   const topikUrut = saran ? [getTopik(saran), ...TOPIK.filter((t) => t.id !== saran)] : TOPIK;
-  const status = memuat
+  const status = offline
+    ? { warna: "bg-coral", teks: "Offline · Asisten Belajar AI memerlukan internet" }
+    : memuat
     ? { warna: "bg-sun", teks: "Gemini sedang memproses jawaban…" }
     : !server.dicek
       ? { warna: "bg-cream/60", teks: "Memeriksa koneksi…" }

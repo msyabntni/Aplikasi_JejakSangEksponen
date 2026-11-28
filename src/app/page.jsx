@@ -28,6 +28,7 @@ import { DeveloperCard, DeveloperFooterLine } from "@/components/ui/DeveloperCre
 import { useStore } from "@/lib/store/ProgressProvider";
 import { REGIONS } from "@/data/regions";
 import { AsistenBelajar } from "@/components/tutor/AsistenBelajar";
+import { TombolInstall } from "@/components/pwa/Pwa";
 
 const FEATURES = [
   { icon: BookOpen, title: "Materi Interaktif bersama Kaciro", text: "Penjelasan bertahap, contoh, dan teka-teki singkat.", color: "#246B45" },
@@ -140,6 +141,7 @@ function Landing() {
               </span>
             )}
           </div>
+          <TombolInstall size="md" className="mt-3" keterangan={false} />
         </div>
 
         {/* Kaciro di dekat papan petunjuk */}

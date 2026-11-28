@@ -15,8 +15,9 @@ Media pembelajaran matematika berbasis web bertema petualangan hutan untuk mater
 [![Google Gemini](https://img.shields.io/badge/Google_Gemini-API-8E75B2?logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com/)
 [![Supabase](https://img.shields.io/badge/Supabase-opsional-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com/)
+[![PWA](https://img.shields.io/badge/PWA-bisa_di--install-5A0FC8?logo=pwa&logoColor=white)](#10-install-aplikasi-di-hp-tablet-dan-laptop)
 
-**[🌐 Buka Aplikasi](https://jejak-sang-eksponen.vercel.app)**
+**[🌐 Buka Aplikasi](https://jejak-sang-eksponen.vercel.app)** · **[📲 Cara Install di HP/Laptop](#10-install-aplikasi-di-hp-tablet-dan-laptop)**
 
 <img src="docs/screenshots/01-landing.png" alt="Halaman pembuka Jejak Sang Eksponen" width="860">
 
@@ -35,10 +36,11 @@ Media pembelajaran matematika berbasis web bertema petualangan hutan untuk mater
 7. [Tampilan Aplikasi](#7-tampilan-aplikasi)
 8. [Struktur Folder](#8-struktur-folder)
 9. [Instalasi dan Cara Menjalankan](#9-instalasi-dan-cara-menjalankan)
-10. [Konfigurasi Keamanan API Key](#10-konfigurasi-keamanan-api-key)
-11. [Pengujian](#11-pengujian)
-12. [Pengembangan Proyek](#12-pengembangan-proyek)
-13. [Penutup](#13-penutup)
+10. [Install Aplikasi di HP, Tablet, dan Laptop](#10-install-aplikasi-di-hp-tablet-dan-laptop)
+11. [Konfigurasi Keamanan API Key](#11-konfigurasi-keamanan-api-key)
+12. [Pengujian](#12-pengujian)
+13. [Pengembangan Proyek](#13-pengembangan-proyek)
+14. [Penutup](#14-penutup)
 
 ---
 
@@ -86,6 +88,8 @@ Semua fitur berikut sudah diimplementasikan dan berjalan di versi online.
 | **Gamifikasi** | XP yang tidak bertambah ganda saat halaman dimuat ulang, 7 level, permata, dan 9 lencana. |
 | **Audio dan animasi** | Musik latar dan efek suara (benar, salah, lencana, klik, selesai) yang bisa dimatikan, serta animasi yang dapat dikurangi. |
 | **Profil dan riwayat** | Ubah nama, kelas, dan avatar, serta lihat riwayat aktivitas belajar. |
+| **Aplikasi yang bisa di-install (PWA)** | Tombol **INSTALL APLIKASI** di halaman pembuka dan jendela Informasi (ⓘ). Setelah dipasang, aplikasi dibuka dari ikon kompas *Jejak Eksponen* di layar utama, tampil layar penuh dengan splash screen bertema hutan (lihat [Bagian 10](#10-install-aplikasi-di-hp-tablet-dan-laptop)). |
+| **Mode offline** | Seluruh halaman, materi 7 wilayah, latihan, mini-game, laboratorium, musik, dan efek suara disimpan oleh *service worker* sehingga tetap bisa dibuka tanpa internet. Saat offline muncul pemberitahuan; Asisten Belajar AI tetap memerlukan internet. |
 | **Mode akun (opsional)** | Masuk dengan Supabase Auth dan PostgreSQL. Fitur ini nonaktif selama Supabase belum dikonfigurasi, sehingga aplikasi berjalan dalam mode tamu. |
 
 **Tujuh wilayah petualangan:**
@@ -188,6 +192,7 @@ pesan yang ramah dan tombol **Coba lagi**. Detail lengkap ada di [docs/ASISTEN-B
 | **Backend** | Fungsi serverless Python di `api/` yang hanya memakai pustaka standar: penilaian jawaban (`/api/nilai`), perhitungan pangkat (`/api/pangkat`), status (`/api/status`), dan Asisten Belajar (`/api/tutor`) |
 | **Kecerdasan buatan** | Google Gemini API (REST, dipanggil hanya dari server) |
 | **Penyimpanan** | `localStorage` browser (mode tamu, bawaan). Supabase Auth dan PostgreSQL dengan Row Level Security (mode akun, opsional) |
+| **Progressive Web App** | Web App Manifest (`src/app/manifest.js`), Service Worker dan Cache Storage (`public/sw.js`), ikon PNG/maskable/Apple |
 | **Hosting** | Vercel (frontend dan fungsi Python) |
 | **Pengujian** | Vitest, Python `unittest`, Playwright (uji browser), PGlite (uji SQL) |
 | **Alat pengembangan** | Visual Studio Code, Git dan GitHub, Node.js, npm |
@@ -207,6 +212,16 @@ Semua gambar berikut adalah tangkapan layar asli dari aplikasi. Nama "Dimas" ada
 | <img src="docs/screenshots/08-mini-game.png" alt="Mini-game" width="420"> | <img src="docs/screenshots/09-asisten-sambutan.png" alt="Asisten Belajar" width="420"> |
 | **Asisten Belajar: bimbingan Gemini** | **Tampilan ponsel** |
 | <img src="docs/screenshots/10-asisten-gemini.png" alt="Balasan Gemini" width="420"> | <img src="docs/screenshots/11-camp-hp.png" alt="Tampilan ponsel" width="200"> |
+
+**Instalasi dan mode aplikasi:**
+
+| Tombol INSTALL APLIKASI (halaman pembuka) | Panduan iPhone/iPad (Add to Home Screen) |
+|:---:|:---:|
+| <img src="docs/screenshots/12-install-tombol.png" alt="Tombol install" width="420"> | <img src="docs/screenshots/13-install-iphone.png" alt="Panduan iPhone" width="200"> |
+| **Panduan Android** | **Panduan Windows/Mac** |
+| <img src="docs/screenshots/14-install-android.png" alt="Panduan Android" width="200"> | <img src="docs/screenshots/15-install-windows.png" alt="Panduan Windows" width="420"> |
+| **Splash screen saat dibuka dari ikon** | **Pemberitahuan mode offline** |
+| <img src="docs/screenshots/16-splash-aplikasi.png" alt="Splash screen" width="200"> | <img src="docs/screenshots/17-mode-offline.png" alt="Mode offline" width="420"> |
 
 Pada gambar "bimbingan Gemini", siswa menulis *"Aku bingung mengerjakan 2³ × 2⁴"*. Kaciro tidak langsung memberi
 jawaban, melainkan bertanya apakah basis kedua bilangan sudah sama.
@@ -235,16 +250,20 @@ Aplikasi_JejakSangEksponen/
 ├── backend/dev_server.py       Server Python lokal (port 5328), membaca .env.local
 ├── src/                        Frontend JavaScript (Next.js)
 │   ├── app/                    Halaman: landing, mulai, pretest, camp, peta, wilayah,
-│   │                           lab, latihan, game, challenge, posttest, perkembangan, profil
+│   │                           lab, latihan, game, challenge, posttest, perkembangan, profil;
+│   │                           manifest.js (Web App Manifest)
 │   ├── components/             characters, scenery, map, region, quiz, lab, games,
-│   │                           tutor (Asisten Belajar), layout, ui, results, auth
+│   │                           tutor (Asisten Belajar), pwa (install & offline), layout, ui, results, auth
 │   ├── data/                   Materi 7 wilayah, pretest/posttest, bank soal, game, challenge
 │   └── lib/                    Logika pangkat, penilaian, gamifikasi, penyimpanan, suara, klien tutor
 ├── tests/                      Uji Python (backend, Asisten Belajar)
 ├── scripts/                    Uji browser (Playwright), generator data, Gemini tiruan untuk uji
 ├── supabase/                   Skema dan seed database (mode akun, opsional)
 ├── docs/                       Dokumentasi tambahan dan screenshot
-├── public/                     Ikon aplikasi
+├── public/
+│   ├── sw.js                   Service worker PWA (salinan offline)
+│   ├── icons/                  Ikon aplikasi 192/512, maskable, Apple (npm run pwa:icons)
+│   └── pwa/                    Screenshot untuk dialog install
 ├── .env.example                Contoh konfigurasi tanpa nilai rahasia
 ├── jalankan.cmd                Menjalankan aplikasi di Windows dengan sekali klik
 ├── jalankan-dev.cmd            Mode pengembangan di Windows
@@ -312,7 +331,51 @@ Untuk mode produksi secara manual, gunakan `npm run build` lalu `npm start`.
 Panduan lengkap: [docs/DEPLOY-VERCEL.md](docs/DEPLOY-VERCEL.md) dan [docs/ASISTEN-BELAJAR-GEMINI.md](docs/ASISTEN-BELAJAR-GEMINI.md).
 Mode akun Supabase (opsional) dijelaskan di [docs/SUPABASE.md](docs/SUPABASE.md).
 
-## 10. Konfigurasi Keamanan API Key
+## 10. Install Aplikasi di HP, Tablet, dan Laptop
+
+Jejak Sang Eksponen adalah **Progressive Web App (PWA)**. Aplikasi ini tetap bisa dibuka lewat link
+<https://jejak-sang-eksponen.vercel.app>, sekaligus bisa **di-install seperti aplikasi biasa** tanpa Play Store
+atau App Store. Setelah dipasang, aplikasi dibuka dari **ikon kompas *Jejak Eksponen*** di layar utama, tampil
+layar penuh dengan splash screen bertema hutan, dan **tetap bisa dipakai tanpa internet** (kecuali Asisten Belajar AI).
+
+<p align="center"><img src="public/icons/icon-192.png" alt="Ikon aplikasi Jejak Sang Eksponen" width="96"></p>
+
+Cara termudah: buka website, lalu tekan tombol **INSTALL APLIKASI** di halaman pembuka (atau di jendela
+Informasi ⓘ dari halaman mana pun). Di Android dan Windows, tombol ini langsung memunculkan dialog pemasangan.
+Di perangkat lain, tombol ini menampilkan petunjuk yang sesuai.
+
+| Perangkat | Langkah pemasangan |
+|---|---|
+| **HP / tablet Android** (Chrome, Edge, Samsung Internet) | Tekan **INSTALL APLIKASI** → **Instal**. Atau menu **⋮** → **Instal aplikasi** / **Tambahkan ke layar utama**. Di Samsung Internet: menu → **Tambahkan halaman ke** → **Layar utama**. |
+| **iPhone / iPad** (Safari) | Buka link di **Safari** → ketuk **Bagikan** (kotak dengan panah ke atas) → **Tambah ke Layar Utama** → **Tambah**. iPhone/iPad tidak menyediakan pemasangan satu klik, jadi tombol INSTALL APLIKASI menampilkan langkah ini. |
+| **Laptop / komputer Windows** (Edge, Chrome) | Tekan **INSTALL APLIKASI** → **Instal**. Atau klik ikon **Instal** di ujung kanan kolom alamat. Aplikasi muncul di menu Start dan dapat disematkan ke taskbar. |
+| **Mac** | Chrome/Edge: sama seperti Windows. Safari 17+: menu **File** → **Tambahkan ke Dock**. |
+| **Firefox (desktop)** | Belum mendukung pemasangan aplikasi web; gunakan Edge atau Chrome. Website tetap bisa dipakai lewat link. |
+
+**Yang tersimpan untuk offline:**
+
+- Semua halaman: pembuka, masuk, pretest, camp, peta, 7 wilayah, laboratorium, latihan, 6 mini-game, Jungle Challenge, posttest, hasil belajar, profil, dan riwayat.
+- Kode dan font aplikasi, ikon, musik latar, dan efek suara.
+- Progres belajar, yang memang tersimpan di perangkat (localStorage).
+
+Penilaian jawaban punya cadangan di browser sehingga tetap berjalan offline. Salinan offline diperbarui otomatis
+setiap kali aplikasi dibuka dalam keadaan online.
+
+**Asisten Belajar AI memerlukan internet** karena memanggil Google Gemini. Saat offline, aplikasi menampilkan
+pemberitahuan dan status asisten berubah menjadi *"Offline · Asisten Belajar AI memerlukan internet"*.
+
+**Status pengujian per perangkat** (ditulis apa adanya):
+
+| Pengujian | Hasil | Cara diuji |
+|---|---|---|
+| Kelayakan install (manifest, ikon, service worker) | ✅ 0 kendala | Microsoft Edge (mesin Chromium, sama dengan Chrome di Windows & Android) lewat DevTools Protocol, juga di website online |
+| Dialog install satu klik | ✅ event `beforeinstallprompt` terpicu | Microsoft Edge di Windows |
+| Semua halaman, navigasi, Lab, musik saat **offline** | ✅ lulus | Edge, jaringan dimatikan (`npm run test:pwa`) |
+| Mode aplikasi terpasang (splash, tombol install tersembunyi) | ✅ lulus | Edge, mode *standalone* ditiru |
+| Panduan install iPhone, iPad, Android, Windows | ✅ tampil sesuai perangkat | Edge dengan *user agent* & ukuran layar perangkat tersebut |
+| Instalasi langsung di HP Android, iPhone, dan iPad fisik | ⏳ **belum diuji di perangkat fisik** | Perlu dicoba langsung oleh pengguna mengikuti tabel di atas |
+
+## 11. Konfigurasi Keamanan API Key
 
 - API key Gemini **hanya dibaca oleh server Python** (`api/_lib/tutor/gemini.py`) melalui variabel lingkungan
   `GEMINI_API_KEY`. Kunci ini **tidak pernah dikirim ke browser** dan tidak ada di kode frontend.
@@ -338,7 +401,7 @@ TUTOR_BATAS_PER_JAM=          # opsional, bawaan: 800
 > Jangan pernah menuliskan API key asli di README, kode, atau commit. Jika kunci terlanjur tersebar, hapus kunci
 > tersebut di Google AI Studio lalu buat kunci baru.
 
-## 11. Pengujian
+## 12. Pengujian
 
 | Perintah | Yang diuji |
 |---|---|
@@ -348,11 +411,12 @@ TUTOR_BATAS_PER_JAM=          # opsional, bawaan: 800
 | `npm run test:journey` | Seluruh perjalanan lewat UI: pretest, 7 wilayah, challenge, posttest |
 | `npm run test:games` | Keenam mini-game sampai halaman hasil |
 | `npm run test:asisten` | Asisten Belajar di ponsel dan laptop dengan Gemini tiruan (tanpa biaya kuota) |
+| `npm run test:pwa` | PWA: manifest dan ikon, kelayakan install (Chromium/Edge), service worker, semua halaman dalam keadaan **offline**, musik offline, splash screen, panduan install per perangkat |
 | `npm run test:sql` | Skema, RLS, dan fungsi database di PostgreSQL WASM |
 
 Panduan lengkap: [docs/PENGUJIAN.md](docs/PENGUJIAN.md).
 
-## 12. Pengembangan Proyek
+## 13. Pengembangan Proyek
 
 Aplikasi ini dikembangkan sebagai **proyek pembelajaran mata kuliah Algoritma dan Pemrograman** oleh:
 
@@ -371,7 +435,7 @@ Pengembangan memperhatikan tiga landasan: ***Mathematical Literacy***, ***Cognit
 - Detektor miskonsepsi berbasis parser ekspresi
 - Integrasi API kecerdasan buatan yang aman
 
-## 13. Penutup
+## 14. Penutup
 
 Jejak Sang Eksponen diharapkan menjadi media pembelajaran matematika yang interaktif, menyenangkan, dan bermakna.
 Siswa tidak hanya menghafal rumus sifat bilangan berpangkat, tetapi juga memahami asal-usulnya, menerapkannya pada

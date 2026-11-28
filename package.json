@@ -18,7 +18,9 @@
     "test:music": "node scripts/music-e2e.mjs",
     "test:sfx": "node scripts/sfx-e2e.mjs",
     "test:maskot": "node scripts/mascot-audit.mjs",
-    "test:asisten": "node scripts/asisten-e2e.mjs"
+    "test:asisten": "node scripts/asisten-e2e.mjs",
+    "test:pwa": "node scripts/pwa-e2e.mjs",
+    "pwa:icons": "node scripts/generate-pwa-icons.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",
