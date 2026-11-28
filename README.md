@@ -88,7 +88,7 @@ Semua fitur berikut sudah diimplementasikan dan berjalan di versi online.
 | **Gamifikasi** | XP yang tidak bertambah ganda saat halaman dimuat ulang, 7 level, permata, dan 9 lencana. |
 | **Audio dan animasi** | Musik latar dan efek suara (benar, salah, lencana, klik, selesai) yang bisa dimatikan, serta animasi yang dapat dikurangi. |
 | **Profil dan riwayat** | Ubah nama, kelas, dan avatar, serta lihat riwayat aktivitas belajar. |
-| **Aplikasi yang bisa di-install (PWA)** | Tombol **INSTALL APLIKASI** di halaman pembuka dan jendela Informasi (ⓘ). Setelah dipasang, aplikasi dibuka dari ikon kompas *Jejak Eksponen* di layar utama, tampil layar penuh dengan splash screen bertema hutan (lihat [Bagian 10](#10-install-aplikasi-di-hp-tablet-dan-laptop)). |
+| **Aplikasi yang bisa di-install (PWA)** | Jendela tawaran install muncul otomatis saat website dibuka, serta tombol **INSTALL APLIKASI** di halaman pembuka dan jendela Informasi (ⓘ). Setelah dipasang, aplikasi dibuka dari ikon kompas *Jejak Eksponen* di layar utama, tampil layar penuh dengan splash screen bertema hutan (lihat [Bagian 10](#10-install-aplikasi-di-hp-tablet-dan-laptop)). |
 | **Mode offline** | Seluruh halaman, materi 7 wilayah, latihan, mini-game, laboratorium, musik, dan efek suara disimpan oleh *service worker* sehingga tetap bisa dibuka tanpa internet. Saat offline muncul pemberitahuan; Asisten Belajar AI tetap memerlukan internet. |
 | **Mode akun (opsional)** | Masuk dengan Supabase Auth dan PostgreSQL. Fitur ini nonaktif selama Supabase belum dikonfigurasi, sehingga aplikasi berjalan dalam mode tamu. |
 
@@ -340,9 +340,15 @@ layar penuh dengan splash screen bertema hutan, dan **tetap bisa dipakai tanpa i
 
 <p align="center"><img src="public/icons/icon-192.png" alt="Ikon aplikasi Jejak Sang Eksponen" width="96"></p>
 
-Cara termudah: buka website, lalu tekan tombol **INSTALL APLIKASI** di halaman pembuka (atau di jendela
-Informasi ⓘ dari halaman mana pun). Di Android dan Windows, tombol ini langsung memunculkan dialog pemasangan.
-Di perangkat lain, tombol ini menampilkan petunjuk yang sesuai.
+Cara termudah: **buka websitenya**. Sesaat kemudian muncul jendela **"Pasang Jejak Sang Eksponen"**, lalu tekan
+**INSTALL SEKARANG**. Di Android dan Windows, tombol ini langsung memunculkan dialog pemasangan dari browser; di
+iPhone/iPad, tombol ini menampilkan petunjuk *Tambah ke Layar Utama*. Jendela ini tidak muncul bila aplikasi sudah
+terpasang atau saat siswa mengerjakan pretest/posttest. Jika dipilih *Nanti saja*, jendela tidak muncul lagi sampai
+browser dibuka ulang. Tombol **INSTALL APLIKASI** juga selalu tersedia di halaman pembuka dan di jendela Informasi ⓘ.
+
+| Jendela tawaran install di HP | Jendela tawaran install di laptop |
+|:---:|:---:|
+| <img src="docs/screenshots/18-tawaran-install-hp.png" alt="Tawaran install di HP" width="200"> | <img src="docs/screenshots/19-tawaran-install-laptop.png" alt="Tawaran install di laptop" width="420"> |
 
 | Perangkat | Langkah pemasangan |
 |---|---|
@@ -372,6 +378,7 @@ pemberitahuan dan status asisten berubah menjadi *"Offline · Asisten Belajar AI
 | Dialog install satu klik | ✅ event `beforeinstallprompt` terpicu | Microsoft Edge di Windows |
 | Semua halaman, navigasi, Lab, musik saat **offline** | ✅ lulus | Edge, jaringan dimatikan (`npm run test:pwa`) |
 | Mode aplikasi terpasang (splash, tombol install tersembunyi) | ✅ lulus | Edge, mode *standalone* ditiru |
+| Jendela tawaran install muncul otomatis, "Nanti saja", tidak muncul saat pretest/terpasang | ✅ lulus | Edge, ukuran layar HP & laptop |
 | Panduan install iPhone, iPad, Android, Windows | ✅ tampil sesuai perangkat | Edge dengan *user agent* & ukuran layar perangkat tersebut |
 | Instalasi langsung di HP Android, iPhone, dan iPad fisik | ⏳ **belum diuji di perangkat fisik** | Perlu dicoba langsung oleh pengguna mengikuti tabel di atas |
 

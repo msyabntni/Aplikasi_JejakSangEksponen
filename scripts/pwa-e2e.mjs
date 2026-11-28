@@ -138,6 +138,45 @@ for (const [nama, [ua, w, h, mobile, tab]] of Object.entries(UA)) {
   cek(`[${nama}] tombol install di jendela Informasi`, (await q.locator("[role=dialog] [data-pwa-install]").count()) === 1);
   await c.close();
 }
+// ── 5. jendela tawaran install yang muncul otomatis ──
+for (const [nama, [ua, w, h, mobile, tab]] of Object.entries(UA)) {
+  if (nama === "ipad") continue;
+  const c = await b.newContext({ viewport: { width: w, height: h }, ...(ua ? { userAgent: ua } : {}), isMobile: mobile, hasTouch: mobile });
+  await c.addInitScript(() => { window.__jseUjiTawaran = true; });
+  const q = await c.newPage();
+  q.on("pageerror", (e) => err.push(e.message));
+  await q.goto(BASE + "/"); await q.waitForTimeout(500);
+  cek(`[${nama}] tawaran belum menutupi layar di detik pertama`, (await q.locator("[data-pwa-tawaran]").count()) === 0);
+  await q.waitForTimeout(1600);
+  cek(`[${nama}] tawaran install MUNCUL OTOMATIS saat web dibuka`, await q.locator("[data-pwa-tawaran]").isVisible());
+  if (nama !== "android") await foto(q, `pwa-tawaran-${nama}`);
+  else await foto(q, "pwa-tawaran-android");
+  await q.locator("[data-pwa-tawaran-install]").click(); await q.waitForTimeout(600);
+  const tabAktif = await q.locator("[data-pwa-panduan]").getAttribute("data-pwa-panduan").catch(() => null);
+  cek(`[${nama}] INSTALL SEKARANG → petunjuk ${tab}`, tabAktif === tab, String(tabAktif));
+  // sesi baru: "Nanti saja" → tidak muncul lagi sampai browser dibuka ulang
+  await q.evaluate(() => sessionStorage.clear()); await q.goto(BASE + "/"); await q.waitForTimeout(2200);
+  await q.locator("[data-pwa-tawaran-nanti]").click(); await q.waitForTimeout(300);
+  cek(`[${nama}] "Nanti saja" menutup tawaran`, (await q.locator("[data-pwa-tawaran]").count()) === 0);
+  await q.goto(BASE + "/mulai"); await q.waitForTimeout(2200);
+  cek(`[${nama}] tidak muncul lagi di sesi yang sama`, (await q.locator("[data-pwa-tawaran]").count()) === 0);
+  await c.close();
+}
+{
+  const c = await b.newContext({ viewport: { width: 390, height: 844 } });
+  await c.addInitScript(() => { window.__jseUjiTawaran = true; });
+  const q = await c.newPage();
+  await q.goto(BASE + "/"); await q.evaluate((s) => localStorage.setItem("jejak-sang-eksponen", JSON.stringify({ ...s, pretests: [] })), st);
+  await q.goto(BASE + "/pretest"); await q.waitForTimeout(2500);
+  cek("tawaran tidak muncul saat mengerjakan pretest", (await q.locator("[data-pwa-tawaran]").count()) === 0);
+  await c.close();
+  const c2 = await b.newContext({ viewport: { width: 390, height: 844 } });
+  await c2.addInitScript(() => { window.__jseUjiTawaran = true; Object.defineProperty(navigator, "standalone", { get: () => true }); });
+  const q2 = await c2.newPage();
+  await q2.goto(BASE + "/"); await q2.waitForTimeout(3500);
+  cek("tawaran tidak muncul bila aplikasi sudah terpasang", (await q2.locator("[data-pwa-tawaran]").count()) === 0);
+  await c2.close();
+}
 cek("tanpa error JavaScript", err.length === 0, err.slice(0, 3).join(" | "));
 await b.close();
 console.log(`\n${pass}/${pass + fail} pemeriksaan PWA lulus`);

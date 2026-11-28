@@ -9,6 +9,7 @@
  * - pemberitahuan ketika perangkat offline.
  */
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Download, MonitorDown, MoreVertical, PlusSquare, Share, Smartphone, WifiOff, X } from "lucide-react";
 import { Modal } from "../ui/Panels";
 import { GameButton } from "../ui/GameButton";
@@ -108,6 +109,7 @@ export function PwaProvider({ children }) {
       <PanduanPasang open={panduan} onClose={() => setPanduan(false)} perangkat={perangkat} />
       <PemberitahuanOffline online={online} />
       <SplashAplikasi terpasang={terpasang} />
+      <TawaranInstall terpasang={terpasang} pasang={pasang} perangkat={perangkat} />
     </PwaCtx.Provider>
   );
 }
@@ -289,6 +291,92 @@ function SplashAplikasi({ terpasang }) {
           {[0, 1, 2].map((i) => (
             <span key={i} className="h-3 w-3 animate-bob rounded-full bg-sun" style={{ animationDelay: `${i * 0.2}s`, animationDuration: "1s" }} />
           ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Jendela tawaran install yang muncul OTOMATIS sesaat setelah website dibuka.
+ * - Tidak muncul bila aplikasi sudah terpasang, atau saat siswa mengerjakan pretest/posttest.
+ * - "Nanti saja" → tidak muncul lagi sampai browser dibuka ulang (sessionStorage).
+ * - Dialog install resmi browser hanya boleh dibuka lewat klik pengguna, jadi jendela ini
+ *   berisi tombol "Install Sekarang" yang memanggilnya (Android/Windows) atau membuka petunjuk (iPhone/iPad).
+ * - Tidak ditampilkan pada browser yang dikendalikan uji otomatis (navigator.webdriver),
+ *   kecuali uji memintanya (window.__jseUjiTawaran), agar uji lain tidak terhalang.
+ */
+const KUNCI_TAWARAN = "jse-tawaran-install";
+function TawaranInstall({ terpasang, pasang, perangkat }) {
+  const pathname = usePathname() || "/";
+  const [tampil, setTampil] = useState(false);
+  const sedangUjian = /^\/(pretest|posttest)\/?$/.test(pathname);
+  useEffect(() => {
+    if (terpasang || sedangUjian) return;
+    if (navigator.webdriver && !window.__jseUjiTawaran) return;
+    try {
+      if (sessionStorage.getItem(KUNCI_TAWARAN) === "1") return;
+    } catch {}
+    const t = setTimeout(() => setTampil(true), 1500);
+    return () => clearTimeout(t);
+  }, [terpasang, sedangUjian]);
+  useEffect(() => {
+    if (terpasang || sedangUjian) setTampil(false);
+  }, [terpasang, sedangUjian]);
+  const tutup = () => {
+    setTampil(false);
+    try {
+      sessionStorage.setItem(KUNCI_TAWARAN, "1");
+    } catch {}
+  };
+  useEffect(() => {
+    if (!tampil) return;
+    const esc = (e) => e.key === "Escape" && tutup();
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [tampil]);
+  if (!tampil) return null;
+  const perangkatTeks = perangkat.iOS ? (perangkat.ipad ? "iPad" : "iPhone") : perangkat.android ? "HP" : "laptop";
+  return (
+    <div
+      className="fixed inset-0 z-[68] flex items-end justify-center bg-jungle/70 p-3 backdrop-blur-sm print:hidden sm:items-center"
+      onClick={tutup}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Pasang aplikasi Jejak Sang Eksponen"
+      data-pwa-tawaran
+    >
+      <div className="parchment animate-pop relative w-full max-w-sm overflow-hidden rounded-3xl border-4 border-bark p-5 text-center shadow-2xl" onClick={(e) => e.stopPropagation()}>
+        <button onClick={tutup} className="absolute right-3 top-3 rounded-full bg-earth/10 p-2 text-bark hover:bg-earth/20" aria-label="Tutup tawaran install">
+          <X size={16} />
+        </button>
+        <div className="flex items-end justify-center gap-1">
+          <Naru pose="cheer" width={86} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/icons/icon-192.png" alt="" width={72} height={72} className="mb-3 rounded-2xl shadow-lg" />
+          <Kaciro pose="cheer" width={80} />
+        </div>
+        <h2 className="mt-2 font-display text-2xl font-extrabold leading-tight text-bark">Pasang Jejak Sang Eksponen di {perangkatTeks}-mu!</h2>
+        <p className="mt-2 text-[15px] leading-relaxed text-[#3a3020]">
+          Buka langsung dari <b>ikon di layar utama</b> seperti aplikasi biasa, lebih cepat, dan tetap bisa belajar <b>tanpa internet</b>.
+        </p>
+        <div className="mt-4 flex flex-col gap-2">
+          <GameButton
+            variant="leaf"
+            size="lg"
+            full
+            icon={<Download size={20} />}
+            onClick={() => {
+              tutup();
+              void pasang();
+            }}
+            data-pwa-tawaran-install
+          >
+            INSTALL SEKARANG
+          </GameButton>
+          <button onClick={tutup} className="rounded-xl py-2 font-display text-sm font-bold text-earth hover:bg-earth/10" data-pwa-tawaran-nanti>
+            Nanti saja
+          </button>
         </div>
       </div>
     </div>
